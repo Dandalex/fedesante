@@ -91,8 +91,18 @@ Seul le code est ouvert : les paramètres du modèle entraîné restent soumis a
 
 \subsubsection{Fiche de modèle (\emph{model card})}
 \label{sec:model-card}
-% TODO : contenu de la fiche de modèle.
-\arediger{fiche de modèle}
+La fiche de modèle relève des gestionnaires du modèle global, et chaque version est approuvée par le consortium et les communautés des Premières Nations.
+Inspirée de Mitchell et al.~\cite{mitchellModelCardsModel2019}, elle présente d'abord les détails du modèle : concepteurs, date, version et licence.
+Elle précise les usages prévus du modèle, mais aussi les usages exclus (\cref{sec:usages-secondaires}).
+Elle indique également les facteurs qui influencent la performance, comme l'âge, le sexe ou le type de site, ainsi que les métriques retenues.
+Normalement, elle décrit aussi les données d'entraînement.
+Ici, puisque ces données ne quittent jamais les sites, elle renvoie plutôt aux fiches de données de chaque site (\cref{sec:datasheet}).
+Les résultats sont ventilés par sous-groupe (\cref{sec:edi-sous-groupes}).
+Ceux d'une communauté des Premières Nations ne sont publiés qu'avec son accord.
+La fiche indique le paramètre de confidentialité~$\varepsilon$ utilisé et les risques résiduels (\cref{sec:risques-residuels}).
+Enfin, elle tient l'historique des versions, sites participants, retraits et désapprentissages effectués (\cref{sec:retrait-desapprentissage}).
+Elle est mise à jour à chaque nouvelle version du modèle.
+
 
 \subsubsection{Fiche de données par site (\emph{datasheet})}
 \label{sec:datasheet}
