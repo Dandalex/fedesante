@@ -19,10 +19,17 @@ Or, ces poids ont été ajustés à partir des données des 12 établissements p
 \arediger{confirmer l'algo d'agrégation dans section metho}
 Avec \ac{FedAvg} pondéré, les grands sites pèsent davantage dans l'agrégation, mais chaque contribution reste indispensable au modèle final.
 Les auteurs proposent donc une copropriété du modèle global, gérée par un consortium.
-Chaque établissement y disposera d'une voix, quelle que soit sa taille, afin d'assurer l'équité dans la gestion du modèle.
+Chaque établissement y dispose d'une voix, quelle que soit sa taille, afin d'assurer l'équité dans la gestion du modèle.
 Si un établissement cesse de collaborer au projet, son mandat dans le consortium se termine également.
 Cette copropriété ne suffit toutefois pas pour les trois centres de santé des Premières Nations, dont les données relèvent d'une gouvernance propre, abordée à la \cref{sec:pcap-parametres}.
 
+\paragraph{Responsabilité}
+La copropriété implique un partage des responsabilités.
+Chaque établissement répond de ses données locales et de la sécurité de son environnement d'entraînement.
+Les gestionnaires du modèle global répondent du serveur d'agrégation et des images annuelles du modèle,
+et signalent tout incident de confidentialité conformément à la \loivingtcinq{}~\cite{Loi25ProtectionRenseignements}.
+Enfin, le modèle reste un outil d'aide à la décision : le clinicien qui l'utilise demeure responsable de la décision clinique,
+dans les limites d'usage fixées par la fiche de modèle (\cref{sec:model-card}).
 
 \subsubsection{Principes \texorpdfstring{\pcap{}}{PCAP} appliqués aux paramètres du modèle}
 \label{sec:pcap-parametres}
@@ -54,7 +61,7 @@ C'est le principe que l'apprentissage fédéré respecte le plus directement : l
 Chaque communauté détient aussi une copie du modèle global.
 Si elle cesse de collaborer, elle conserve la dernière version à laquelle elle a contribué, mais ne reçoit plus les mises à jour.
 Elle garde cette copie même après le retrait de sa contribution du modèle global ; les autres établissements, eux, ne conservent aucune copie après leur départ.
-Il serait en effet inéquitable qu'elle profite d'améliorations auxquelles elle ne contribue plus.
+Il serait en effet inéquitable que les autres établissements profite d'améliorations auxquelles elle ne contribue plus.
 
 
 
@@ -88,7 +95,8 @@ Seul le code est ouvert : les paramètres du modèle entraîné restent soumis a
 
 \subsection{Documentation}
 \label{sec:documentation}
-
+Le plan de documentation repose sur quatre documents complémentaires : la fiche de modèle décrit le modèle global,
+les fiches de données décrivent chaque site, le registre retrace la participation, et les règles d'accès encadrent son usage externe.
 \subsubsection{Fiche de modèle (\emph{model card})}
 \label{sec:model-card}
 La fiche de modèle relève des gestionnaires du modèle global, et chaque version est approuvée par le consortium et les communautés des Premières Nations.
@@ -132,7 +140,7 @@ Le registre ne recense que des établissements, jamais des patients : les dossie
 \label{sec:acces-externe}
 L'accès au modèle par des chercheurs externes est géré par le consortium.
 Chaque établissement y est ainsi consulté avant qu'un accès soit accordé, et chaque communauté des Premières Nations participante y dispose d'un droit de veto (\cref{sec:pcap-parametres}).
-Les mêmes règles s'appliquent aux chercheurs du secteur privé et du milieu universitaire.
+Les mêmes règles s'appliquent aux chercheurs du secteur privé et du milieu universitaire car le risque pour les données dépend de l'accès accordé, et non de l'affiliation du chercheur.
 Toute demande précise son objectif, qui doit correspondre aux usages prévus du modèle (\cref{sec:usages-secondaires}), et être approuvée par un comité d'éthique.
 L'accès se fait de préférence par requêtes au modèle plutôt que par une copie des paramètres, puisque ceux-ci peuvent révéler de l'information sur les données (\cref{sec:risques-residuels}).
 Le chercheur s'engage par écrit à ne pas redistribuer le modèle et à ne tenter aucune réidentification ni attaque par inférence.
