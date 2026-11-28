@@ -20,7 +20,7 @@ Or, ces poids ont été ajustés à partir des données des 12 établissements p
 Avec \ac{FedAvg} pondéré, les grands sites pèsent davantage dans l'agrégation, mais chaque contribution reste indispensable au modèle final.
 Les auteurs proposent donc une copropriété du modèle global, gérée par un consortium.
 Chaque établissement y disposera d'une voix, quelle que soit sa taille, afin d'assurer l'équité dans la gestion du modèle.
-Si un établissement cesse de collaborer pour le projet, leur mandant dans le consortium se termine également.
+Si un établissement cesse de collaborer au projet, son mandat dans le consortium se termine également.
 Cette copropriété ne suffit toutefois pas pour les trois centres de santé des Premières Nations, dont les données relèvent d'une gouvernance propre, abordée à la \cref{sec:pcap-parametres}.
 
 
@@ -33,20 +33,19 @@ Les auteurs répondent par l'affirmative : les poids encodent de l'information a
 Les paragraphes suivants appliquent donc chaque principe aux paramètres autant qu'aux données.
 
 \paragraph{Propriété}
-Selon ce principe, une communauté détient collectivement ses savoirs et les données qui la concernent\cite{zotero-item-1479}.
+Selon ce principe, une communauté détient collectivement ses savoirs et les données qui la concernent~\cite{zotero-item-1479}.
 C'est déjà le cas pour les données brutes, qui restent dans la communauté, mais pas pour le modèle entraîné à partir de celles-ci.
 Les auteurs proposent donc une clause propre aux communautés des Premières Nations : une communauté qui se retire conserve ses droits sur le modèle tant que sa contribution n'en a pas été retirée.
-\arediger{Choisir une méthode}
-Ce retrait passe par le désapprentissage ou par un réentraînement sans ses données (\cref{sec:retrait-desapprentissage}).
+Ce retrait passe par un retour à une image antérieure du modèle, suivi d'un réentraînement sans ses données (\cref{sec:retrait-desapprentissage}).
 
 \paragraph{Contrôle}
-Avant de collaborer, chaque communauté reçoit la documentation complète du traitement : prétraitement, entraînement local et agrégation.
+Avant de collaborer, chaque communauté reçoit la documentation complète du traitement : prétraitement, entraînement local et agrégation (\cref{sec:code-ouvert,sec:documentation}).
 Elle décide ainsi, en connaissance de cause, si ses données peuvent servir à ces fins.
 Tous les protocoles de gestion de l'information restent à sa disposition pendant toute la durée du projet.
 Tout changement à ces protocoles, ou tout nouvel usage du modèle (\cref{sec:usages-secondaires}), requiert son accord : la communauté dispose d'un droit de veto, et non d'une simple voix au consortium.
 
 \paragraph{Accès}
-En tant que collaboratrice, chaque communauté a accès au modèle entraîné avec ses données, ainsi qu'à ses performances mesurées sur sa propre population (\cref{sec:edi-sous-groupes})\cite{zotero-item-1479}.
+En tant que collaboratrice, chaque communauté a accès au modèle entraîné avec ses données, ainsi qu'à ses performances mesurées sur sa propre population (\cref{sec:edi-sous-groupes})~\cite{zotero-item-1479}.
 Elle a aussi un droit de regard sur l'accès des autres : toute demande d'un chercheur externe visant le modèle doit être approuvée par elle (\cref{sec:acces-externe}).
 Ses données restent accessibles en tout temps selon ses propres protocoles.
 
@@ -54,6 +53,7 @@ Ses données restent accessibles en tout temps selon ses propres protocoles.
 C'est le principe que l'apprentissage fédéré respecte le plus directement : les données brutes ne quittent jamais la communauté, qui en garde la possession physique en tout temps.
 Chaque communauté détient aussi une copie du modèle global.
 Si elle cesse de collaborer, elle conserve la dernière version à laquelle elle a contribué, mais ne reçoit plus les mises à jour.
+Elle garde cette copie même après le retrait de sa contribution du modèle global ; les autres établissements, eux, ne conservent aucune copie après leur départ.
 Il serait en effet inéquitable qu'elle profite d'améliorations auxquelles elle ne contribue plus.
 
 
@@ -79,10 +79,10 @@ Cette procédure, y compris la limite de 10~ans, est soumise à l'accord de la c
 \label{sec:code-ouvert}
 Le protocole d'agrégation repose sur des méthodes déjà publiées, comme FedAvg~\cite{mcmahanCommunicationEfficientLearningDeep2023}, et n'apporte aucune innovation technique.
 Faute de nouveauté, il serait donc très difficile, voire impossible, de le breveter.
-Un brevet entrerait d'ailleurs en conflit avec les principes \pcap{} (\cref{sec:pcap-parametres}) : il conférerait à son titulaire des droits exclusifs sur un outil entraîné avec les données des communautés.
-Le code est donc publié en code ouvert, sous licence AGPL-3.0 \cite{GNUAfferoGeneral}.
+Un brevet entrerait d'ailleurs en conflit avec les principes \pcap{} (\cref{sec:pcap-parametres}) : il conférerait à son titulaire des droits exclusifs sur un outil conçu pour traiter les données des communautés.
+Le code est donc publié en code ouvert, sous licence AGPL-3.0~\cite{GNUAfferoGeneral}.
 Puisque \fedesante{} traite des données de santé confidentielles, un code ouvert renforce aussi la confiance des patients, des communautés et des comités d'éthique, qui peuvent vérifier ce que fait réellement le protocole.
-Cette licence, de type copyleft, oblige toute version modifiée, même déployée uniquement sur un serveur, à rester ouverte : nul ne peut s'approprier le protocole dans un produit fermé\cite{GNUAfferoGeneral}.
+Cette licence, de type copyleft, oblige toute version modifiée, même déployée uniquement sur un serveur, à rester ouverte : nul ne peut s'approprier le protocole dans un produit fermé.
 Seul le code est ouvert : les paramètres du modèle entraîné restent soumis aux règles d'accès de la \cref{sec:pcap-parametres}.
 
 
@@ -100,7 +100,7 @@ Ici, puisque ces données ne quittent jamais les sites, elle renvoie plutôt aux
 Les résultats sont ventilés par sous-groupe (\cref{sec:edi-sous-groupes}).
 Ceux d'une communauté des Premières Nations ne sont publiés qu'avec son accord.
 La fiche indique le paramètre de confidentialité~$\varepsilon$ utilisé et les risques résiduels (\cref{sec:risques-residuels}).
-Enfin, elle tient l'historique des versions, sites participants, retraits et désapprentissages effectués (\cref{sec:retrait-desapprentissage}).
+Enfin, elle tient l'historique des versions : sites participants, retraits et désapprentissages effectués (\cref{sec:retrait-desapprentissage}).
 Elle est mise à jour à chaque nouvelle version du modèle.
 
 
@@ -121,7 +121,7 @@ Le registre des participants est tenu par les gestionnaires du modèle global de
 Il recense les établissements participant au modèle et leur type : hôpital universitaire, clinique régionale ou centre de santé des Premières Nations.
 Il indique, pour chacun, les dates de début et de fin de contribution ainsi que les versions du modèle auxquelles il a contribué.
 % TODO : remplacer sec:entente par le vrai label de l'entente (section 08).
-Il atteste que chaque établissement a signé l'entente du projet (\cref{sec:entente}) et obtenu l'approbation de son comité d'éthique .
+Il atteste que chaque établissement a signé l'entente du projet (\cref{sec:entente}) et obtenu l'approbation de son comité d'éthique.
 Pour les communautés des Premières Nations, il consigne aussi l'approbation de la communauté elle-même.
 Chaque entrée renvoie à la version actuelle de la fiche de données de l'établissement (\cref{sec:datasheet}).
 En cas de retrait, il consigne la date, l'image du modèle utilisée, le réentraînement effectué et la preuve fournie à l'établissement (\cref{sec:retrait-desapprentissage}).
