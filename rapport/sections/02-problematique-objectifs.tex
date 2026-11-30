@@ -18,7 +18,7 @@ Le diabète n'est ici qu'un support : les questions que nous soulevons se posera
 
 \paragraph{Le problème que \fedesante{} voulait résoudre.}
 Entraîner un modèle de prédiction fiable sur la population de 12 établissements, dont trois centres de santé de Premières Nations, sans centraliser les dossiers patients.
-L'apprentissage fédéré répond à ce problème : les dossiers restent sur place, et seules des mises à jour de paramètres circulent~\cite{mcmahan2017fedavg,rieke2020future}.
+L'apprentissage fédéré répond à ce problème : les dossiers restent sur place, et seules des mises à jour de paramètres circulent~\cite{mcmahanCommunicationEfficientLearningDeep2023,riekeFutureDigitalHealth2020}.
 Ces mises à jour sont bruitées par confidentialité différentielle, qui borne mathématiquement l'influence d'un patient sur le résultat~\cite{abadi2016deep}.
 L'approche a déjà été testée au Canada pour la prédiction du diabète, sur des dossiers de soins primaires de sept provinces, avec des performances proches d'un modèle centralisé~\cite{tang2024federated}.
 Cette étude est une prépublication, pas encore évaluée par les pairs.
@@ -32,14 +32,14 @@ La promesse \enquote{les données ne quittent jamais l'établissement} règle la
   Elle ne protège pas ce que les mises à jour révèlent sur une communauté entière : des travaux ont montré qu'on peut inférer des propriétés collectives d'un participant à partir des mises à jour qu'il partage~\cite{melis2019exploiting}.
 
   \item \textbf{Performance moyenne ou équité entre sites.}
-  L'agrégation pondérée par la taille optimise le modèle là où se trouve la majorité des patients, c'est-à-dire dans les grands hôpitaux, au détriment possible des petits sites et des centres de Premières Nations~\cite{mcmahan2017fedavg}.
+  L'agrégation pondérée par la taille optimise le modèle là où se trouve la majorité des patients, c'est-à-dire dans les grands hôpitaux, au détriment possible des petits sites et des centres de Premières Nations~\cite{mcmahanCommunicationEfficientLearningDeep2023}.
   La confidentialité différentielle accentue cet effet, car elle dégrade davantage la précision pour les groupes sous-représentés~\cite{bagdasaryan2019disparate}.
   Des méthodes d'agrégation orientées vers l'équité existent, mais elles ont un coût sur la performance moyenne~\cite{li2020fair}.
 
   \item \textbf{Bien public ou exploitation commerciale.}
   Un modèle co-construit par 12 établissements a une valeur.
   Qui le possède, qui décide de son usage, comment une communauté s'en retire et qui profite des revenus ne sont pas des questions techniques.
-  Pour les trois communautés, elles relèvent des principes \pcap{} de propriété, de contrôle, d'accès et de possession~\cite{pcap}, que l'apprentissage fédéré respecte en partie en laissant les données sur place~\cite{boscarino2022federated}, sans régler la question du modèle lui-même.
+  Pour les trois communautés, elles relèvent des principes \pcap{} de propriété, de contrôle, d'accès et de possession~\cite{zotero-item-1479}, que l'apprentissage fédéré respecte en partie en laissant les données sur place~\cite{boscarino2022federated}, sans régler la question du modèle lui-même.
   Les revues récentes sur la gouvernance de l'apprentissage fédéré en santé confirment que ces règles doivent être fixées par des mécanismes contractuels et institutionnels~\cite{eden2025scoping}.
 \end{enumerate}
 
@@ -83,11 +83,11 @@ La cible d'AUC de l'objectif O1 est cohérente avec les résultats obtenus en ap
       & Chaque version du modèle
       & Individu ou groupe \\
     O4 -- Encadrer la participation de chaque communauté avant tout entraînement
-      & Entente signée avec les trois communautés (droits \pcap{}, retrait, publications, partage des bénéfices) ; approbations des CER obtenues~\cite{pcap}, \cite[art.~9.11]{eptc2}
+      & Entente signée avec les trois communautés (droits \pcap{}, retrait, publications, partage des bénéfices) ; approbations des CER obtenues~\cite{zotero-item-1479}, \cite[art.~9.11]{zotero-item-1482}
       & Avant le premier cycle
       & Public ou commercial \\
     O5 -- Documenter le modèle et les données avant toute sortie du consortium
-      & Une fiche de modèle par version et une fiche de données par site~\cite{gebru2021datasheets,mitchell2019modelcards}
+      & Une fiche de modèle par version et une fiche de données par site~\cite{gebruDatasheetsDatasets2021,mitchellModelCardsModel2019}
       & Avant toute diffusion externe
       & Public ou commercial \\
     \bottomrule
