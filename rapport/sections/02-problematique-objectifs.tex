@@ -5,19 +5,94 @@
 % Grille : « Cadrage & problématique » – 6 pts (partagés avec la section 1).
 % Longueur indicative : ~1 à 1,5 page.
 % ======================================================================
-% TODO : ce que \fedesante{} visait à résoudre (ex. « entraîner un modèle performant sans centraliser les dossiers patients »).
-% TODO : formuler des objectifs SMART (spécifiques, mesurables, atteignables, réalistes, temporellement définis).
-% TODO : énoncer le mandat de l'équipe : analyser de manière critique si la promesse suffit, et quels enjeux éthiques, légaux et de gouvernance subsistent.
 
 \subsection{Problématique visée par \fedesante{}}
 \label{sec:problematique-visee}
-\arediger{problématique}
 
-\subsection{Objectifs SMART}
-\label{sec:objectifs-smart}
-\arediger{objectifs}
-% Suggestion : un tableau booktabs Objectif | Indicateur | Cible | Échéance.
+\paragraph{Le cas d'usage fixé par l'énoncé.}
+La mise en situation impose le cas : \fedesante{} \enquote{entraîne un modèle de prédiction des complications du diabète}.
+Nous le conservons parce qu'il donne prise à l'analyse : des variables cliniques concrètes, une maladie chronique suivie sur des années, et une prévalence nettement plus élevée chez les Premières Nations.
+Selon l'Agence de la santé publique du Canada, la prévalence du diabète déclaré, standardisée selon l'âge, atteignait 17,2~\% chez les membres des Premières Nations vivant dans les réserves (18 ans et plus, 2008-2010), contre 5,0~\% dans la population non autochtone (12 ans et plus, 2009-2010)~\cite{zotero-item-1508}.
+Ces données datent de plus de quinze ans et ne sont pas propres au Québec ; elles suffisent toutefois à montrer l'ordre de grandeur de l'écart.
+Le diabète n'est ici qu'un support : les questions que nous soulevons se poseraient dans les mêmes termes pour tout modèle clinique entraîné en mode fédéré entre établissements, qu'il s'agisse d'insuffisance cardiaque, de santé mentale ou d'imagerie.
+
+\paragraph{Le problème que \fedesante{} voulait résoudre.}
+Entraîner un modèle de prédiction fiable sur la population de 12 établissements, dont trois centres de santé de Premières Nations, sans centraliser les dossiers patients.
+L'apprentissage fédéré répond à ce problème : les dossiers restent sur place, et seules des mises à jour de paramètres circulent~\cite{mcmahanCommunicationEfficientLearningDeep2023,riekeFutureDigitalHealth2020}.
+Ces mises à jour sont bruitées par confidentialité différentielle, qui borne mathématiquement l'influence d'un patient sur le résultat~\cite{abadiDeepLearningDifferential2016}.
+L'approche a déjà été testée au Canada pour la prédiction du diabète, sur des dossiers de soins primaires de sept provinces, avec des performances proches d'un modèle centralisé~\cite{tangFederatedDiabetesPrediction2024}.
+Cette étude est une prépublication, pas encore évaluée par les pairs.
+
+\paragraph{Le problème que pose la solution retenue.}
+La promesse \enquote{les données ne quittent jamais l'établissement} règle la question de l'entrepôt central, mais elle laisse trois tensions sans réponse.
+
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Vie privée individuelle ou vie privée du groupe.}
+  La confidentialité différentielle borne ce que l'on peut apprendre sur un patient.
+  Elle ne protège pas ce que les mises à jour révèlent sur une communauté entière : des travaux ont montré qu'on peut inférer des propriétés collectives d'un participant à partir des mises à jour qu'il partage~\cite{melisExploitingUnintendedFeature2019}.
+
+  \item \textbf{Performance moyenne ou équité entre sites.}
+  L'agrégation pondérée par la taille optimise le modèle là où se trouve la majorité des patients, c'est-à-dire dans les grands hôpitaux, au détriment possible des petits sites et des centres de Premières Nations~\cite{mcmahanCommunicationEfficientLearningDeep2023}.
+  La confidentialité différentielle accentue cet effet, car elle dégrade davantage la précision pour les groupes sous-représentés~\cite{bagdasaryanDifferentialPrivacyHas2019}.
+  Des méthodes d'agrégation orientées vers l'équité existent, mais elles ont un coût sur la performance moyenne~\cite{liFairResourceAllocation2020}.
+
+  \item \textbf{Bien public ou exploitation commerciale.}
+  Un modèle co-construit par 12 établissements a une valeur.
+  Qui le possède, qui décide de son usage, comment une communauté s'en retire et qui profite des revenus ne sont pas des questions techniques.
+  Pour les trois communautés, elles relèvent des principes \pcap{} de propriété, de contrôle, d'accès et de possession~\cite{zotero-item-1479}, que l'apprentissage fédéré respecte en partie en laissant les données sur place~\cite{boscarinoFederatedLearningIndigenous2022}, sans régler la question du modèle lui-même.
+  Les revues récentes sur la gouvernance de l'apprentissage fédéré en santé confirment que ces règles doivent être fixées par des mécanismes contractuels et institutionnels~\cite{edenScopingReviewGovernance2025}.
+\end{enumerate}
 
 \subsection{Mandat de l'analyse critique}
 \label{sec:mandat}
-\arediger{mandat}
+
+Notre analyse part d'une question de recherche :
+
+\begin{quote}
+\itshape Quelles garanties techniques, contractuelles et de gouvernance faut-il ajouter à l'architecture fédérée de \fedesante{} pour que sa promesse de confidentialité soit tenue, envers les patients comme envers les communautés participantes ?
+\end{quote}
+
+\subsection{Objectifs SMART}
+\label{sec:objectifs-smart}
+
+La mise en situation étant hypothétique, les objectifs du \cref{tab:objectifs-smart} sont ceux que notre équipe attribue au projet.
+Chacun répond à l'une des trois tensions : O1 et O2 à l'équité entre sites, O3 à la protection de la vie privée, O4 et O5 à la gouvernance et à la propriété.
+Ils suivent la grille SMART, popularisée par Doran~\cite{zotero-item-1507} et employée aujourd'hui dans sa forme usuelle (spécifique, mesurable, atteignable, réaliste, temporellement défini) : chacun a un indicateur, une cible chiffrée et une échéance, ce qui permet ensuite de juger si la promesse tient.
+La cible d'AUC de l'objectif O1 est cohérente avec les résultats obtenus en apprentissage fédéré sur des données canadiennes de diabète~\cite{tangFederatedDiabetesPrediction2024}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Objectifs SMART attribués à \fedesante{} (hypothétiques).}
+  \label{tab:objectifs-smart}
+  \small
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}@{}}
+    \toprule
+    \textbf{Objectif} & \textbf{Indicateur et cible} & \textbf{Échéance} & \textbf{Tension visée} \\
+    \midrule
+    O1 -- Prédire une complication à 3~ans avec une bonne discrimination dans chacun des 12~sites
+      & AUC ROC $\geq 0{,}80$ sur un jeu de test réservé, mesurée site par site
+      & 18~mois
+      & Équité entre sites \\
+    O2 -- Limiter l'écart de performance entre sites et le rendre public (avec l'accord des sites)
+      & Écart d'AUC entre le meilleur et le moins bon site $\leq 0{,}05$
+      & 18~mois
+      & Équité entre sites \\
+    O3 -- Protéger la vie privée des patients et, pour les trois centres de Premières Nations, celle du site
+      & Confidentialité différentielle $\varepsilon \leq 8$, $\delta = 10^{-5}$, tenue par un comptable audité ; test d'inférence documenté avant chaque diffusion~\cite{abadiDeepLearningDifferential2016,mironovRenyiDifferentialPrivacy2017}
+      & Chaque version du modèle
+      & Individu ou groupe \\
+    O4 -- Encadrer la participation de chaque communauté avant tout entraînement
+      & Entente signée avec les trois communautés (droits \pcap{}, retrait, publications, partage des bénéfices) ; approbations des CER obtenues~\cite{zotero-item-1479}, \cite[art.~9.11]{zotero-item-1482}
+      & Avant le premier cycle
+      & Public ou commercial \\
+    O5 -- Documenter le modèle et les données avant toute sortie du consortium
+      & Une fiche de modèle par version et une fiche de données par site~\cite{gebruDatasheetsDatasets2021,mitchellModelCardsModel2019}
+      & Avant toute diffusion externe
+      & Public ou commercial \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Parmi ces objectifs, O2 n'apparaît pas toujours dans les projets fédérés, et c'est justement l'un des points faibles que notre analyse fait ressortir : un bon résultat moyen peut cacher un mauvais résultat pour les petits sites.
+Santé Canada demande d'ailleurs, pour les instruments médicaux fondés sur l'apprentissage machine, des données représentatives et une analyse des performances par sous-groupe~\cite{LignesDirectricesPrealables}.
