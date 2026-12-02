@@ -7,21 +7,53 @@
 % ======================================================================
 \subsection{Valorisation}
 \label{sec:valorisation-modele}
-% TODO : plateforme publique de recherche ET/OU licence aux fabricants d'appareils médicaux ?
-% TODO : analyser la tension entre ces deux voies.
-% TODO : partage des bénéfices avec les communautés participantes.
-\arediger{valorisation}
+
+Pour nous, valoriser \fedesante{} consiste à rendre ses résultats utiles tout en préservant le contrôle communautaire. Nous privilégions une mission publique, ouverte à des partenariats encadrés.
+
+\subsubsection{Trois formes de valorisation}
+\label{sec:valo-formes}
+
+Les trois formes du cours~12 se complètent~\cite{yapi2026notes} : académique, par des publications accessibles présentant résultats et limites, avec reconnaissance communautaire et autorat selon les contributions effectives ; sociétale, par une plateforme publique pour les projets autorisés ; économique, par des licences aux fabricants d'appareils médicaux. Code, modèle, documentation et dossiers patients restent distincts : leur partage suivrait les droits et accès définis en \cref{sec:propriete-modele,sec:acces-externe}. Une mission publique n'implique pas leur ouverture générale.
+
+\subsubsection{Bien public ou licence commerciale : une tension à arbitrer}
+\label{sec:valo-tension}
+
+Quels droits accorder à un industriel tout en préservant le contrôle communautaire porté par les principes \pcap{}~\cite{zotero-item-1479} ? Trois tensions se posent : accès à la recherche et restrictions commerciales ; décisions communautaires et contrats ; pérennité et dépendance financière. Dans le contexte génomique, Boscarino et ses collègues envisagent un partage fédéré consenti, sans garantie automatique de contrôle des usages~\cite{boscarinoFederatedLearningIndigenous2022}.
+
+Nous proposons une stratégie hybride~\cite{yapi2026notes} : financement institutionnel ou subventions, puis licences de préférence non exclusives. Selon la gouvernance proposée, elles nécessiteraient l'accord du consortium, celui des communautés concernées (\cref{sec:pcap-parametres}) et un avenant préalable (entente, art.~6). Avec le service de transfert technologique, les partenaires préciseraient droits, paiements et suspension, notamment lors d'un retrait (art.~4), sans rentabilité présumée.
+
+Le code relèverait de l'AGPL-3.0 (\cref{sec:code-ouvert}). Dans la stratégie retenue, l'offre commerciale porterait sur l'accès au modèle, dont la valeur réside dans ses poids (\cref{sec:propriete-modele}), ou sur des services. Face à la remise des paramètres, l'accès par service faciliterait le contrôle des accès, des versions et de leur révocation, mais imposerait des coûts d'exploitation et de surveillance ainsi qu'une dépendance des licenciés envers ce service. Il ne garantirait pas la confidentialité : des attaques par interrogation existent sur d'autres modèles~\cite{shokri2017membership}, et leur efficacité sur \fedesante{} reste à évaluer.
+
+Une licence ne vaut pas validation clinique : les exigences dépendraient de l'usage prévu~\cite{LignesDirectricesPrealables}. L'évaluation des sous-groupes (\cref{sec:edi-sous-groupes}) compléterait O2 sans se confondre avec la comparaison entre sites ni garantir davantage d'équité. Les mécanismes de gouvernance recensés par Eden et ses collègues~\cite{edenScopingReviewGovernance2025} mobilisent des ressources ; le suivi trimestriel proposé par l'entente éclairerait les révisions du partenariat.
+
+\subsubsection{Partage des bénéfices}
+\label{sec:valo-benefices}
+
+Selon les priorités communautaires et les possibilités du projet, les retombées pourraient inclure formation, financement de la participation, accès aux résultats, reconnaissance et revenus éventuels~\cite[art.~9.13]{zotero-item-1482}. Leur répartition combinerait besoins, contributions et charges : le volume de données seul pourrait défavoriser les petits centres, enjeu distinct de l'agrégation (\cref{sec:edi-petits-sites}). L'avenant préciserait calcul, versements et vérification des revenus (entente, art.~6). Ces bénéfices ne remplaceraient ni le consentement individuel, ni l'accord communautaire, ni les autorisations nécessaires.
 
 \subsection{Diffusion}
 \label{sec:diffusion}
 
+La diffusion expliquerait l'utilité recherchée et les limites du projet. L'accès au modèle resterait soumis à la \cref{sec:acces-externe}, à la documentation O5 et aux vérifications O3 (\cref{sec:objectifs-smart}).
+
 \subsubsection{Comités d'éthique de la recherche et instances de gouvernance autochtones}
 \label{sec:diffusion-cer}
-% TODO : public 1 — les comités d'éthique de la recherche (\acs{CER}) et les instances de gouvernance autochtones (\eptc{}, chapitre 9).
-\arediger{diffusion auprès des CER et des instances autochtones}
+
+Les \acs{CER} évaluent l'acceptabilité éthique ; les instances autochtones exercent une gouvernance propre que l'\eptc{} ne remplace pas~\cite[chap.~9]{zotero-item-1482}. Un dossier adapté présenterait résultats, risques, limites et usages commerciaux, avec les fiches prévues en \cref{sec:model-card,sec:datasheet}, dans des versions respectant la confidentialité. L'examen éthique ne certifierait pas la sécurité technique.
+
+Dans une recherche concertée, l'article~9.17 prévoit la participation communautaire à l'interprétation et à l'examen des résultats, sans créer de droit général de blocage~\cite[art.~9.17]{zotero-item-1482}. L'APNQL reconnaît un droit de regard et de décision, notamment sur les publications~\cite{apnql2014protocole}. L'entente proposée exige l'approbation écrite des supports nommant la communauté, permettant de la reconnaître ou présentant ses résultats propres, transmis au moins 30 jours ouvrables avant soumission ou diffusion. Cette approbation porterait sur la manière de présenter la communauté, non sur l'existence des constats : un désaccord persistant serait restitué fidèlement plutôt que de bloquer la publication.
+
+Les constats défavorables, notamment une cible O1 non atteinte ou un écart supérieur à O2, seraient rapportés en temps opportun et sans restrictions excessives~\cite[art.~4.8]{zotero-item-1482}. Leur contextualisation avec les communautés viserait à limiter les risques de stigmatisation (\cref{sec:edi-stigmatisation}). L'\cref{ann:diffusion} précise le calendrier proposé.
 
 \subsubsection{Patients et vulgarisation}
 \label{sec:diffusion-patients}
-% TODO : public 2 — les patients, avec un volet vulgarisation.
-% TODO : comment les rassurer sur la sécurité et la pertinence du projet ?
-\arediger{diffusion auprès des patients}
+
+Fiche, schéma et foire aux questions seraient proposés sur papier et accompagnés d'explications orales, selon les langues et formats convenus. Le message suivrait l'approche du cours : problème, métaphore, exemple, utilité et limite~\cite{yapi2026notes}.
+
+\begin{quote}
+Plusieurs établissements veulent mieux prévoir les complications du diabète, notamment aux reins ou à la vue. Imaginez des bibliothèques préparant un guide sans réunir leurs livres : ici, les livres sont vos dossiers, conservés dans chaque établissement. Des résumés de ce que l'outil apprend localement sont échangés, avec des protections pour limiter ce qu'ils révèlent. Quelqu'un pourrait néanmoins tenter de deviner si votre dossier a servi. L'outil pourrait aider à repérer plus tôt les personnes à risque, mais sa sécurité et son utilité restent à évaluer : mieux prédire ne garantit pas de meilleurs soins.
+\end{quote}
+
+Le slogan « les données ne quittent jamais l'établissement » ne serait donc pas une garantie. Les supports expliqueraient risques, usages commerciaux, contacts et retrait, sans promettre l'effacement automatique d'une contribution (\cref{sec:risques-residuels,sec:retrait-desapprentissage}).
+
+L'information précéderait la participation et serait actualisée sans remplacer les approbations ni le renouvellement du consentement lorsqu'il est requis. Chaque version linguistique serait prétestée auprès de patients partenaires des publics concernés, par reformulation des messages, limites et possibilités d'action. Les incompréhensions guideraient les corrections, sans démontrer la compréhension de tous. Le critère serait la compréhension éclairée, non l'adhésion.
