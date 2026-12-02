@@ -12,8 +12,7 @@
 % TODO : figure de l'architecture dans shared/figures/ (\includegraphics).
 
 \subsection{Architecture fédérée}
-label{sec:architecture}
-\arediger{architecture}
+\label{sec:architecture}
 
 Plusieurs établissements de santé entraînent ensemble un même modèle d'analyse sans jamais se transmettre les dossiers des patients. Seuls des résultats d'apprentissage protégés circulent.
 
@@ -35,7 +34,6 @@ Déroulement d'un tour:
 
 \subsection{Agrégation: FedAvg pondéré par la taille des sites}
 \label{sec:fedavg}
-\arediger{agrégation}
 
 L'agrégation est l'étape où le serveur combine les apprentissages des 12 établissements en un seul modèle.
 FedAvg (« Federated Averaging ») fait une moyenne des modèles reçus, et la pondération par la taille donne à chaque établissement un poids proportionnel à son nombre de dossiers.\\
@@ -66,7 +64,6 @@ FedAvg (« Federated Averaging ») fait une moyenne des modèles reçus, et la p
 
 \subsection{Paramètres de confidentialité différentielle}
 \label{sec:parametres-dp}
-\arediger{paramètres $\varepsilon$, $\delta$, écrêtage, bruit}
 
 La confidentialité différentielle ajoute un « brouillage » mathématique contrôlé aux résultats que chaque établissement envoie.
 L'objectif est que le modèle obtenu soit pratiquement le même avec ou sans un patient donné:
