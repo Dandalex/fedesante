@@ -49,10 +49,10 @@ Ce retrait passe par un retour à une image antérieure du modèle, suivi d'un r
 Avant de collaborer, chaque communauté reçoit la documentation complète du traitement : prétraitement, entraînement local et agrégation (\cref{sec:code-ouvert,sec:documentation}).
 Elle décide ainsi, en connaissance de cause, si ses données peuvent servir à ces fins.
 Tous les protocoles de gestion de l'information restent à sa disposition pendant toute la durée du projet.
-Tout changement à ces protocoles, ou tout nouvel usage du modèle (\cref{sec:usages-secondaires}), requiert son accord : la communauté dispose d'un droit de veto, et non d'une simple voix au consortium.
+Tout changement à ces protocoles, ou tout nouvel usage du modèle (\cref{sec:usages}), requiert son accord : la communauté dispose d'un droit de veto, et non d'une simple voix au consortium.
 
 \paragraph{Accès}
-En tant que collaboratrice, chaque communauté a accès au modèle entraîné avec ses données, ainsi qu'à ses performances mesurées sur sa propre population (\cref{sec:edi-sous-groupes})~\cite{zotero-item-1479}.
+En tant que collaboratrice, chaque communauté a accès au modèle entraîné avec ses données, ainsi qu'à ses performances mesurées sur sa propre population (\cref{sec:sousgroupes})~\cite{zotero-item-1479}.
 Elle a aussi un droit de regard sur l'accès des autres : toute demande d'un chercheur externe visant le modèle doit être approuvée par elle (\cref{sec:acces-externe}).
 Ses données restent accessibles en tout temps selon ses propres protocoles.
 
@@ -101,13 +101,13 @@ les fiches de données décrivent chaque site, le registre retrace la participat
 \label{sec:model-card}
 La fiche de modèle relève des gestionnaires du modèle global, et chaque version est approuvée par le consortium et les communautés des Premières Nations.
 Inspirée de Mitchell et al.~\cite{mitchellModelCardsModel2019}, elle présente d'abord les détails du modèle : concepteurs, date, version et licence.
-Elle précise les usages prévus du modèle, mais aussi les usages exclus (\cref{sec:usages-secondaires}).
+Elle précise les usages prévus du modèle, mais aussi les usages exclus (\cref{sec:usages}).
 Elle indique également les facteurs qui influencent la performance, comme l'âge, le sexe ou le type de site, ainsi que les métriques retenues.
 Normalement, elle décrit aussi les données d'entraînement.
 Ici, puisque ces données ne quittent jamais les sites, elle renvoie plutôt aux fiches de données de chaque site (\cref{sec:datasheet}).
-Les résultats sont ventilés par sous-groupe (\cref{sec:edi-sous-groupes}).
+Les résultats sont ventilés par sous-groupe (\cref{sec:sousgroupes}).
 Ceux d'une communauté des Premières Nations ne sont publiés qu'avec son accord.
-La fiche indique le paramètre de confidentialité~$\varepsilon$ utilisé et les risques résiduels (\cref{sec:risques-residuels}).
+La fiche indique le paramètre de confidentialité~$\varepsilon$ utilisé et les risques résiduels (\cref{sec:risques}).
 Enfin, elle tient l'historique des versions : sites participants, retraits et désapprentissages effectués (\cref{sec:retrait-desapprentissage}).
 Elle est mise à jour à chaque nouvelle version du modèle.
 
@@ -141,8 +141,8 @@ Le registre ne recense que des établissements, jamais des patients : les dossie
 L'accès au modèle par des chercheurs externes est géré par le consortium.
 Chaque établissement y est ainsi consulté avant qu'un accès soit accordé, et chaque communauté des Premières Nations participante y dispose d'un droit de veto (\cref{sec:pcap-parametres}).
 Les mêmes règles s'appliquent aux chercheurs du secteur privé et du milieu universitaire car le risque pour les données dépend de l'accès accordé, et non de l'affiliation du chercheur.
-Toute demande précise son objectif, qui doit correspondre aux usages prévus du modèle (\cref{sec:usages-secondaires}), et être approuvée par un comité d'éthique.
-L'accès se fait de préférence par requêtes au modèle plutôt que par une copie des paramètres, puisque ceux-ci peuvent révéler de l'information sur les données (\cref{sec:risques-residuels}).
+Toute demande précise son objectif, qui doit correspondre aux usages prévus du modèle (\cref{sec:usages}), et être approuvée par un comité d'éthique.
+L'accès se fait de préférence par requêtes au modèle plutôt que par une copie des paramètres, puisque ceux-ci peuvent révéler de l'information sur les données (\cref{sec:risques}).
 Le chercheur s'engage par écrit à ne pas redistribuer le modèle et à ne tenter aucune réidentification ni attaque par inférence.
 Les résultats issus du modèle sont publiés en libre accès, et tout modèle dérivé demeure soumis aux mêmes règles d'accès que le modèle original.
 Chaque accès accordé est consigné, et les résultats obtenus sont communiqués aux établissements participants.
