@@ -20,7 +20,7 @@ Les données ne quittent jamais l'établissement: seuls des apprentissages prot�
 \begin{itemize}
 	\item 12 établissements (hôpitaux universitaires, cliniques régionales et 3 centres de santé de Premières Nations) participent, dont au moins un au Québec.
 	\item Un serveur coordinateur orchestre le travail, mais ne voit jamais les dossiers des patients.
-	\item Chaque établissement garde ses données dans son environnement sécurisé et dispose de l'approbation de son comité d'éthique de la recherche (CÉR).
+	\item Chaque établissement garde ses données dans son environnement sécurisé et dispose de l'approbation de son \ac{CER}.
 \end{itemize}
 
 Déroulement d'un tour:
@@ -47,7 +47,7 @@ L'agrégation est l'étape où le serveur combine les apprentissages des 12 éta
 \textbf{Limites}:
 
 \begin{itemize}
-\item Équité (ÉDI): les petits établissements, souvent associés à des populations régionales, rurales, minoritaires ou autochtones, sont moins représentés. Le modèle risque d'être moins performant pour ces groupes, ce qui entre en tension avec le principe de justice de l'EPTC 2.
+\item \ac{EDI}: les petits établissements, souvent associés à des populations régionales, rurales, minoritaires ou autochtones, sont moins représentés. Le modèle risque d'être moins performant pour ces groupes, ce qui entre en tension avec le principe de justice de  l'\eptc{}.
 \item Données hétérogènes: si les populations et les pratiques cliniques diffèrent d'un site à l'autre, la moyenne peut donner un modèle \enquote{moyen} qui convient mal à certains sites.
 \item Dépendance aux grands sites: si un grand site fournit des données de moindre qualité, le modèle entier en souffre. À l'inverse, la perte d'un grand site (retrait, panne) change fortement le résultat.
 \item Effet combiné avec la \ac{DP}: le bruit ajouté pèse relativement plus sur les petits établissements, qui sont ainsi désavantagés deux fois (poids faible et mise à jour plus bruitée).
@@ -86,7 +86,7 @@ on ne peut donc pas deviner si une personne précise a participé aux données. 
 
 \textbf{Mesures complémentaires:}
 \begin{itemize}
-	\item  Pseudonymisation locale: chaque établissement remplace les identifiants directs (nom, numéro d'assurance maladie, adresse) par un code. La table de correspondance reste sous clé dans l'établissement. Les données demeurent des renseignements personnels au sens de la Loi 25.
+	\item  Pseudonymisation locale: chaque établissement remplace les identifiants directs (nom, numéro d'assurance maladie, adresse) par un code. La table de correspondance reste sous clé dans l'établissement. Les données demeurent des renseignements personnels au sens de la \loivingtcinq{}.
 	\item  Minimisation des renseignements collectés: on ne retient que les variables nécessaires à la recherche, avec une précision réduite (tranches d'âge, région plutôt que code postal complet) et une durée de conservation limitée.
 	\item  Agrégation sécurisée: les mises à jour sont masquées de sorte que le serveur ne voit que leur somme, jamais la contribution d'un établissement pris isolément.	
 \end{itemize}
@@ -95,7 +95,7 @@ on ne peut donc pas deviner si une personne précise a participé aux données. 
 \begin{itemize}
 	\item $\varepsilon$= 3 est une protection modérée, non absolue. Il n'existe pas de seuil universel \enquote{sûr} : le choix doit être justifié.
 	\item La garantie porte en général sur un enregistrement. Un patient présent dans plusieurs dossiers est moins bien protégé, sauf si la protection est définie au niveau du patient.
-	\item La \ac{DP} ne remplace ni le consentement, ni la gouvernance, ni les exigences de l'EPTC 2 et de la Loi 25. Elle ne rend pas non plus automatiquement les données \enquote{anonymes} au sens du règlement québécois, ce qui est à démontrer.
+	\item La \ac{DP} ne remplace ni le consentement, ni la gouvernance, ni les exigences de l'\eptc{} et de la \loivingtcinq{}. Elle ne rend pas non plus automatiquement les données \enquote{anonymes} au sens du règlement québécois, ce qui est à démontrer.
 	\item Une protection plus forte peut masquer des écarts de performance entre sous-groupes: il faut les mesurer explicitement (ÉDI).
 \end{itemize}
 La \acl{DP} protège les résultats transmis, la pseudonymisation protège les données d'entrée et la minimisation réduit ce qu'on détient. 
