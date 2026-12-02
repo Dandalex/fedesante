@@ -7,46 +7,142 @@
 % ======================================================================
 \subsection{Propriété intellectuelle et responsabilité}
 \label{sec:pi-responsabilite}
+Cette section traite de la propriété intellectuelle et des responsabilités de chaque acteur.
+Dans un modèle fédéré, la contribution est partagée entre plusieurs établissements, ce qui rend la question de la \ac{PI} plus complexe.
 
 \subsubsection{Propriété du modèle global}
 \label{sec:propriete-modele}
-% TODO : à qui appartient un modèle global coentraîné par 12 établissements ?
-\arediger{propriété du modèle}
+Le code source, le protocole de traitement des données et le nom \fedesante{} appartiennent à l'équipe qui les a conçus.
+Le modèle, en soi, pose une autre question.
+Sa valeur réside dans ses poids : sans eux, l'architecture est inutile.
+Or, ces poids ont été ajustés à partir des données des 12 établissements participants.
+\arediger{confirmer l'algo d'agrégation dans section metho}
+Avec \ac{FedAvg} pondéré, les grands sites pèsent davantage dans l'agrégation, mais chaque contribution reste indispensable au modèle final.
+Les auteurs proposent donc une copropriété du modèle global, gérée par un consortium.
+Chaque établissement y dispose d'une voix, quelle que soit sa taille, afin d'assurer l'équité dans la gestion du modèle.
+Si un établissement cesse de collaborer au projet, son mandat dans le consortium se termine également.
+Cette copropriété ne suffit toutefois pas pour les trois centres de santé des Premières Nations, dont les données relèvent d'une gouvernance propre, abordée à la \cref{sec:pcap-parametres}.
 
-\subsubsection{Principes PCAP appliqués aux paramètres du modèle}
+\paragraph{Responsabilité}
+La copropriété implique un partage des responsabilités.
+Chaque établissement répond de ses données locales et de la sécurité de son environnement d'entraînement.
+Les gestionnaires du modèle global répondent du serveur d'agrégation et des images annuelles du modèle,
+et signalent tout incident de confidentialité conformément à la \loivingtcinq{}~\cite{Loi25ProtectionRenseignements}.
+Enfin, le modèle reste un outil d'aide à la décision : le clinicien qui l'utilise demeure responsable de la décision clinique,
+dans les limites d'usage fixées par la fiche de modèle (\cref{sec:model-card}).
+
+\subsubsection{Principes \texorpdfstring{\pcap{}}{PCAP} appliqués aux paramètres du modèle}
 \label{sec:pcap-parametres}
-% TODO : comment appliquer les principes \pcap{} (propriété, contrôle, accès, possession) à des paramètres de modèle plutôt qu'à des données brutes ? (citer \cite{pcap})
-\arediger{PCAP et paramètres}
+Toute recherche menée avec des communautés des Premières Nations est encadrée par le chapitre~9 de l'\eptc{} et par les principes de \ac{PCAP}.
+Ces principes ont été pensés pour des données ; or, avec l'apprentissage fédéré, les données brutes ne quittent jamais la communauté.
+La question devient donc : les paramètres du modèle sont-ils des données qui concernent la communauté ?
+Les auteurs répondent par l'affirmative : les poids encodent de l'information apprise sur ces données, et les attaques présentées à la \cref{sec:revue-attaques-dp} montrent qu'une partie peut en être extraite.
+Les paragraphes suivants appliquent donc chaque principe aux paramètres autant qu'aux données.
+
+\paragraph{Propriété}
+Selon ce principe, une communauté détient collectivement ses savoirs et les données qui la concernent~\cite{zotero-item-1479}.
+C'est déjà le cas pour les données brutes, qui restent dans la communauté, mais pas pour le modèle entraîné à partir de celles-ci.
+Les auteurs proposent donc une clause propre aux communautés des Premières Nations : une communauté qui se retire conserve ses droits sur le modèle tant que sa contribution n'en a pas été retirée.
+Ce retrait passe par un retour à une image antérieure du modèle, suivi d'un réentraînement sans ses données (\cref{sec:retrait-desapprentissage}).
+
+\paragraph{Contrôle}
+Avant de collaborer, chaque communauté reçoit la documentation complète du traitement : prétraitement, entraînement local et agrégation (\cref{sec:code-ouvert,sec:documentation}).
+Elle décide ainsi, en connaissance de cause, si ses données peuvent servir à ces fins.
+Tous les protocoles de gestion de l'information restent à sa disposition pendant toute la durée du projet.
+Tout changement à ces protocoles, ou tout nouvel usage du modèle (\cref{sec:usages-secondaires}), requiert son accord : la communauté dispose d'un droit de veto, et non d'une simple voix au consortium.
+
+\paragraph{Accès}
+En tant que collaboratrice, chaque communauté a accès au modèle entraîné avec ses données, ainsi qu'à ses performances mesurées sur sa propre population (\cref{sec:edi-sous-groupes})~\cite{zotero-item-1479}.
+Elle a aussi un droit de regard sur l'accès des autres : toute demande d'un chercheur externe visant le modèle doit être approuvée par elle (\cref{sec:acces-externe}).
+Ses données restent accessibles en tout temps selon ses propres protocoles.
+
+\paragraph{Possession}
+C'est le principe que l'apprentissage fédéré respecte le plus directement : les données brutes ne quittent jamais la communauté, qui en garde la possession physique en tout temps.
+Chaque communauté détient aussi une copie du modèle global.
+Si elle cesse de collaborer, elle conserve la dernière version à laquelle elle a contribué, mais ne reçoit plus les mises à jour.
+Elle garde cette copie même après le retrait de sa contribution du modèle global ; les autres établissements, eux, ne conservent aucune copie après leur départ.
+Il serait en effet inéquitable que les autres établissements profite d'améliorations auxquelles elle ne contribue plus.
+
+
+
 
 \subsubsection{Retrait d'un site et désapprentissage}
 \label{sec:retrait-desapprentissage}
-% TODO : un site peut-il se retirer et exiger le « désapprentissage » (machine unlearning) de sa contribution ? Faisabilité technique et engagements contractuels.
-\arediger{retrait et désapprentissage}
+À l'exception des communautés des Premières Nations, un site qui se retire ne peut pas exiger que sa contribution soit désapprise.
+Dès son retrait, l'entraînement sur ses nouvelles données cesse.
+Le modèle ne contient pas les données brutes du site : il est construit à partir de celles-ci.
+Retrouver ces données à partir du modèle est difficile, mais pas impossible (\cref{sec:revue-attaques-dp}) ; la \ac{DP} réduit ce risque sans l'éliminer.
+Le retrait du consentement d'un patient, distinct du retrait d'un site, est traité à la \cref{sec:consentement}.
 
-\subsubsection{Protocole d'agrégation : brevet ou code ouvert ?}
-\label{sec:brevet-code-ouvert}
-% TODO : le protocole d'agrégation doit-il être breveté ou publié en code ouvert ?
-\arediger{brevet ou code ouvert}
+Les communautés des Premières Nations peuvent, elles, demander le retrait de leur contribution, conformément au principe de propriété (\cref{sec:pcap-parametres}).
+Pour rendre ce retrait possible, une image du modèle global est conservée chaque année.
+Lorsqu'une communauté se retire, le modèle est ramené à la dernière image antérieure à son arrivée, puis réentraîné avec les seuls sites restants.
+Si cette image date de plus de 10~ans, le modèle est ramené à l'image d'il y a 10~ans.
+Les auteurs proposent qu'au-delà de ce délai, les contributions plus anciennes de la communauté aient été suffisamment diluées par les cycles d'entraînement subséquents pour ne plus constituer une part significative du modèle : le désapprentissage est alors partiel, mais jugé suffisant.
+Dans les deux cas, la contribution de la communauté ne compte plus de façon significative dans le modèle.
+Cette procédure, y compris la limite de 10~ans, est soumise à l'accord de la communauté, qui garde ainsi le contrôle de son retrait.
+
+\subsubsection{Protocole d'agrégation : code ouvert}
+\label{sec:code-ouvert}
+Le protocole d'agrégation repose sur des méthodes déjà publiées, comme FedAvg~\cite{mcmahanCommunicationEfficientLearningDeep2023}, et n'apporte aucune innovation technique.
+Faute de nouveauté, il serait donc très difficile, voire impossible, de le breveter.
+Un brevet entrerait d'ailleurs en conflit avec les principes \pcap{} (\cref{sec:pcap-parametres}) : il conférerait à son titulaire des droits exclusifs sur un outil conçu pour traiter les données des communautés.
+Le code est donc publié en code ouvert, sous licence AGPL-3.0~\cite{GNUAfferoGeneral}.
+Puisque \fedesante{} traite des données de santé confidentielles, un code ouvert renforce aussi la confiance des patients, des communautés et des comités d'éthique, qui peuvent vérifier ce que fait réellement le protocole.
+Cette licence, de type copyleft, oblige toute version modifiée, même déployée uniquement sur un serveur, à rester ouverte : nul ne peut s'approprier le protocole dans un produit fermé.
+Seul le code est ouvert : les paramètres du modèle entraîné restent soumis aux règles d'accès de la \cref{sec:pcap-parametres}.
+
 
 \subsection{Documentation}
 \label{sec:documentation}
-
+Le plan de documentation repose sur quatre documents complémentaires : la fiche de modèle décrit le modèle global,
+les fiches de données décrivent chaque site, le registre retrace la participation, et les règles d'accès encadrent son usage externe.
 \subsubsection{Fiche de modèle (\emph{model card})}
 \label{sec:model-card}
-% TODO : contenu de la fiche de modèle.
-\arediger{fiche de modèle}
+La fiche de modèle relève des gestionnaires du modèle global, et chaque version est approuvée par le consortium et les communautés des Premières Nations.
+Inspirée de Mitchell et al.~\cite{mitchellModelCardsModel2019}, elle présente d'abord les détails du modèle : concepteurs, date, version et licence.
+Elle précise les usages prévus du modèle, mais aussi les usages exclus (\cref{sec:usages-secondaires}).
+Elle indique également les facteurs qui influencent la performance, comme l'âge, le sexe ou le type de site, ainsi que les métriques retenues.
+Normalement, elle décrit aussi les données d'entraînement.
+Ici, puisque ces données ne quittent jamais les sites, elle renvoie plutôt aux fiches de données de chaque site (\cref{sec:datasheet}).
+Les résultats sont ventilés par sous-groupe (\cref{sec:edi-sous-groupes}).
+Ceux d'une communauté des Premières Nations ne sont publiés qu'avec son accord.
+La fiche indique le paramètre de confidentialité~$\varepsilon$ utilisé et les risques résiduels (\cref{sec:risques-residuels}).
+Enfin, elle tient l'historique des versions : sites participants, retraits et désapprentissages effectués (\cref{sec:retrait-desapprentissage}).
+Elle est mise à jour à chaque nouvelle version du modèle.
+
 
 \subsubsection{Fiche de données par site (\emph{datasheet})}
 \label{sec:datasheet}
-% TODO : contenu de la fiche de données par site.
-\arediger{fiche de données}
+Chaque site rédige et tient à jour sa propre fiche de données, inspirée de Gebru et al.~\cite{gebruDatasheetsDatasets2021}, et la remplir est une condition de participation.
+Elle décrit les données utilisées localement pour l'entraînement, qui ne quittent jamais le site.
+Elle précise la provenance et la période de collecte, les critères d'inclusion, le prétraitement appliqué et la composition de la population (âge, sexe, prévalence du diabète).
+Elle ne contient que des statistiques agrégées.
+Pour les petits sites, les catégories trop peu nombreuses sont regroupées afin d'éviter toute réidentification.
+Pour les communautés des Premières Nations, le contenu de la fiche et sa diffusion sont décidés par la communauté, selon ses propres protocoles (\cref{sec:pcap-parametres}).
+La fiche est mise à jour à chaque changement important des données locales, et la fiche de modèle y renvoie (\cref{sec:model-card}).
+
 
 \subsubsection{Registre des participants}
 \label{sec:registre}
-% TODO : contenu et tenue du registre des participants.
-\arediger{registre}
+Le registre des participants est tenu par les gestionnaires du modèle global de \fedesante{}.
+Il recense les établissements participant au modèle et leur type : hôpital universitaire, clinique régionale ou centre de santé des Premières Nations.
+Il indique, pour chacun, les dates de début et de fin de contribution ainsi que les versions du modèle auxquelles il a contribué.
+% TODO : remplacer sec:entente par le vrai label de l'entente (section 08).
+Il atteste que chaque établissement a signé l'entente du projet (\cref{sec:entente}) et obtenu l'approbation de son comité d'éthique.
+Pour les communautés des Premières Nations, il consigne aussi l'approbation de la communauté elle-même.
+Chaque entrée renvoie à la version actuelle de la fiche de données de l'établissement (\cref{sec:datasheet}).
+En cas de retrait, il consigne la date, l'image du modèle utilisée, le réentraînement effectué et la preuve fournie à l'établissement (\cref{sec:retrait-desapprentissage}).
+Il est mis à jour à chaque arrivée, retrait ou nouvelle version du modèle, et chaque membre du consortium peut le consulter.
+Le registre ne recense que des établissements, jamais des patients : les dossiers de consentement restent dans chaque site (\cref{sec:consentement}).
 
 \subsubsection{Règles d'accès au modèle pour les chercheurs externes}
 \label{sec:acces-externe}
-% TODO : règles d'accès au modèle pour les chercheurs externes (académiques ou privés).
-\arediger{règles d'accès}
+L'accès au modèle par des chercheurs externes est géré par le consortium.
+Chaque établissement y est ainsi consulté avant qu'un accès soit accordé, et chaque communauté des Premières Nations participante y dispose d'un droit de veto (\cref{sec:pcap-parametres}).
+Les mêmes règles s'appliquent aux chercheurs du secteur privé et du milieu universitaire car le risque pour les données dépend de l'accès accordé, et non de l'affiliation du chercheur.
+Toute demande précise son objectif, qui doit correspondre aux usages prévus du modèle (\cref{sec:usages-secondaires}), et être approuvée par un comité d'éthique.
+L'accès se fait de préférence par requêtes au modèle plutôt que par une copie des paramètres, puisque ceux-ci peuvent révéler de l'information sur les données (\cref{sec:risques-residuels}).
+Le chercheur s'engage par écrit à ne pas redistribuer le modèle et à ne tenter aucune réidentification ni attaque par inférence.
+Les résultats issus du modèle sont publiés en libre accès, et tout modèle dérivé demeure soumis aux mêmes règles d'accès que le modèle original.
+Chaque accès accordé est consigné, et les résultats obtenus sont communiqués aux établissements participants.

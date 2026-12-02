@@ -1,18 +1,88 @@
 % !TEX root = ../main.tex
 % ======================================================================
 % Bloc : Gestion, responsabilité et PI
-% Présentateur·trice : Alex D'Andrea | Durée cible : 1,5 min
+% Présentateur·trice : Alex D'Andrea | Durée cible : 2 min (~1 min par diapo)
 % (Total visé : 12 min ; respect du temps et participation = 10 pts.)
+% Contenu aligné sur rapport/sections/06-gestion-responsabilite-pi.tex.
 % ======================================================================
 \section{Gestion, responsabilité et PI}
 
-\begin{frame}{Propriété du modèle et PCAP}
-  % TODO : à qui appartient le modèle global ? PCAP appliqué aux paramètres ; brevet ou code ouvert.
-  \arediger{Propriété du modèle et PCAP}
+% ----------------------------------------------------------------------
+% Diapo 1 – Propriété du modèle et PCAP appliqué aux paramètres (~1 min)
+% À dire : « Les données restent sur place, mais le modèle, lui, circule.
+% À qui appartient-il ? » Puis : les poids encodent de l'information sur
+% chaque communauté (attaques, section 3) → ce sont des données au sens PCAP.
+% ----------------------------------------------------------------------
+\begin{frame}{Les données restent sur place\ldots{} mais à qui appartient le modèle ?}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.42\textwidth}
+      \begin{block}{Copropriété du modèle global}
+        \small
+        \begin{itemize}
+          \item Code, protocole et nom : à l'équipe conceptrice
+          \item Poids du modèle : à un \textbf{consortium des 12 sites}
+          \item \textbf{1 site = 1 voix}, quelle que soit sa taille
+          \item Le clinicien reste responsable de la décision clinique
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.54\textwidth}
+      \begin{block}{\pcap{} appliqué aux \emph{paramètres}}
+        \small
+        \begin{description}[Possession]
+          \item[Propriété] droits sur le modèle tant que la contribution n'est pas retirée
+          \item[Contrôle] \textbf{veto} sur tout nouvel usage ou changement de protocole
+          \item[Accès] performances sur sa population ; approbation des accès externes
+          \item[Possession] données sur place ; garde sa copie du modèle si elle se retire
+        \end{description}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vfill
+  \centering
+  \alert{Les poids encodent de l'information sur chaque communauté : ils relèvent de \pcap{}.}
 \end{frame}
 
-\begin{frame}{Retrait, désapprentissage et documentation}
-  % TODO : un site peut-il exiger le désapprentissage ? Fiche de modèle, fiches de données, registre, accès externe.
-  \arediger{Retrait, désapprentissage et documentation}
+% ----------------------------------------------------------------------
+% Diapo 2 – Retrait, code ouvert et documentation (~1 min)
+% À dire : seul un retrait des Premières Nations déclenche le désapprentissage ;
+% expliquer la limite de 10 ans (dilution) et qu'elle est soumise à l'accord
+% de la communauté. Code ouvert : pas de nouveauté brevetable + confiance.
+% Question probable : « Peut-on vraiment faire oublier un site ? »
+% → Pas parfaitement ; d'où les images annuelles et le réentraînement.
+% ----------------------------------------------------------------------
+\begin{frame}{Retrait, code ouvert et documentation}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Retrait et désapprentissage}
+        \small
+        \begin{itemize}
+          \item Site ordinaire : l'entraînement cesse, pas de désapprentissage
+          \item Communauté des Premières Nations :\\
+            image annuelle antérieure à son arrivée (max.~10~ans)\\
+            $\rightarrow$ réentraînement sans ses données
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Protocole d'agrégation : code ouvert}
+        \small
+        \begin{itemize}
+          \item Pas de brevet : rien de nouveau (\ac{FedAvg}), et contraire à \pcap{}
+          \item Licence \textbf{AGPL-3.0}~\cite{GNUAfferoGeneral} : auditable, nul ne peut le fermer
+          \item Seul le code est ouvert, pas les poids
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{0.6em}
+  \begin{block}{Documentation}
+    \small
+    \begin{columns}[T,onlytextwidth]
+      \begin{column}{0.24\textwidth}\centering\textbf{Fiche de modèle}\\[-0.2em]{\footnotesize résultats par sous-groupe, $\varepsilon$}\end{column}
+      \begin{column}{0.24\textwidth}\centering\textbf{Fiche de données}\\[-0.2em]{\footnotesize une par site, agrégée}\end{column}
+      \begin{column}{0.24\textwidth}\centering\textbf{Registre}\\[-0.2em]{\footnotesize sites, versions, retraits}\end{column}
+      \begin{column}{0.24\textwidth}\centering\textbf{Accès externe}\\[-0.2em]{\footnotesize requêtes, CER, veto}\end{column}
+    \end{columns}
+  \end{block}
 \end{frame}
-
