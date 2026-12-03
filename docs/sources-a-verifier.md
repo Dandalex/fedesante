@@ -28,4 +28,7 @@ Les colonnes de statut sont laissées vides volontairement : l'équipe doit les 
 | Source | Type | Statut vérifié le | Lien | Section(s) qui la citent | Responsable |
 |---|---|---|---|---|---|
 | McMahan et al., 2017, *Communication-Efficient Learning of Deep Networks from Decentralized Data* (AISTATS) | article évalué par les pairs | | | | |
+| Assemblée des Premières Nations Québec-Labrador, 2014, *Protocole de recherche des Premières Nations au Québec et au Labrador* | protocole | 2026-11-28 | | 7, annexe C | Stive |
+| Shokri et al., 2017, *Membership Inference Attacks Against Machine Learning Models* (IEEE S&P), DOI 10.1109/SP.2017.41 | article évalué par les pairs | 2026-12-01 | https://doi.org/10.1109/SP.2017.41 | 7 | Stive |
+| Yapi, 2026, *INF5163 : Méthodologie de recherche en informatique*, notes de cours, UQO | notes de cours | 2026-12-01 | | 7 | Stive |
 | | | | | | |

@@ -1,58 +1,242 @@
 % !TEX root = ../main.tex
-% ======================================================================
-% Section 5 – Analyse d'intégrité, éthique et ÉDI
-% Responsable : Moïse Armand Massack
-% Grille : « Analyse éthique & ÉDI » – 16 pts (section prioritaire).
-% Longueur indicative : ~4 à 5 pages.
-% Cadres obligatoires : \eptc{} (dont le chapitre 9) et la \loivingtcinq{}.
-% ======================================================================
-% FIL CONDUCTEUR (toute la section) : analyse critique de la promesse
-% « les données ne quittent jamais l'établissement ».
+% Section 5 - Analyse d'intégrité, éthique et ÉDI (Moise Massack)
 
-\subsection{Fil conducteur : la promesse « les données ne quittent jamais l'établissement »}
-\label{sec:promesse}
-% TODO : ce que la promesse garantit réellement et ce qu'elle ne couvre pas.
-\arediger{analyse critique de la promesse}
+La promesse \enquote{les données ne quittent jamais l'établissement} est
+exacte pour les dossiers, mais pas pour l'information qu'ils contiennent :
+celle-ci voyage dans les mises à jour et dans le modèle global. Cette section
+analyse les risques éthiques qui subsistent (\cref{sec:integrite}), puis
+l'équité entre sites et populations (\cref{sec:edi}). La propriété du modèle
+et les principes \pcap{} sont traités à la \cref{sec:gestion-pi}, l'entente avec les
+communautés à la \cref{sec:entente}.
 
+% =========================================================================
 \subsection{Intégrité et éthique}
-\label{sec:integrite-ethique}
+\label{sec:integrite}
+
+\subsubsection{Ce que la promesse ne couvre pas}
+\label{sec:promesse}
+
+Une mise à jour (gradients ou poids) est une fonction directe des données du
+site : elle en garde une trace exploitable. Il faut donc distinguer les
+\textbf{données brutes}, qui restent sur place, de l'\textbf{information
+dérivée}, qui circule.
+
+Cette distinction a une portée juridique. Selon la Loi~25, un renseignement
+n'est anonymisé que s'il ne permet plus, de façon irréversible, d'identifier
+la personne. Une mise à jour qui permet de déduire la présence d'un patient
+dans une cohorte ne répond pas à ce critère et doit être traitée comme un
+renseignement de santé, encadré dans le réseau public par la \emph{Loi sur
+les renseignements de santé et de services sociaux} (2023). Le chapitre~5 de
+l'\eptc{} exige de même une évaluation du risque de ré-identification
+\cite{zotero-item-1482}. L'architecture fédérée réduit ce risque, elle ne dispense
+pas de l'évaluer.
 
 \subsubsection{Risques résiduels}
-\label{sec:risques-residuels}
-% TODO : quels risques résiduels subsistent, dont l'inférence d'appartenance et l'inversion de modèle à partir des mises à jour ?
-% TODO : la confidentialité différentielle couvre-t-elle ces risques ? À quel prix (compromis ε / performance) ?
-\arediger{risques résiduels}
+\label{sec:risques}
 
-\subsubsection{Choix du modèle de consentement}
+\begin{itemize}
+  \item \textbf{Inférence d'appartenance.} Un attaquant peut déterminer si
+  une personne a servi à l'entraînement \cite{shokriMembershipInferenceAttacks2017}. Ici, cela
+  révèle qu'elle est diabétique et suivie dans un centre précis.
+
+  \item \textbf{Reconstruction à partir des gradients.} Des données
+  d'entraînement peuvent être reconstruites à partir des mises à jour
+  partagées, surtout avec de petits lots \cite{zhuDeepLeakageGradients2019}.
+
+  \item \textbf{Préjudice collectif.} Les trois centres de Premières Nations
+  ont de petites cohortes : chaque patient y pèse plus lourd et une fuite
+  peut exposer toute une communauté (\eptc{}, ch.~9).
+
+  \item \textbf{Limites de la confidentialité différentielle.} La protection
+  dépend du budget $\varepsilon$, qui s'use à chaque ronde ; un
+  $\varepsilon$ élevé protège peu. Le bruit dégrade aussi d'abord les petits
+  sous-groupes \cite{bagdasaryanDifferentialPrivacyHas2019}, ce qui rejoint l'enjeu d'équité
+  (\cref{sec:edi}).
+
+  \item \textbf{Menaces internes.} Un serveur \enquote{honnête mais curieux}
+  peut examiner les mises à jour individuelles ; un site compromis peut
+  empoisonner le modèle.
+\end{itemize}
+
+\begin{table}[htb]
+  \centering
+  \caption{Risques résiduels, gravité et mesures proposées}
+  \label{tab:risques}
+  \begin{tabularx}{\textwidth}{@{}p{0.27\textwidth} p{0.25\textwidth} >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Risque} & \textbf{Gravité} & \textbf{Mesure proposée} \\
+    \midrule
+    Inférence d'appartenance & Élevée, surtout pour les petits sites
+      & $\varepsilon$ plafonné et publié, audit avant chaque version \\
+    Reconstruction & Élevée si les lots sont petits
+      & Agrégation sécurisée, taille de lot minimale \\
+    Préjudice collectif & Très élevée
+      & Regroupement des petits sites, consentement collectif \\
+    Serveur curieux, empoisonnement & Moyenne
+      & Agrégation sécurisée et robuste, journalisation \\
+    Usure du budget $\varepsilon$ & Moyenne
+      & Comptabilité du budget, arrêt au seuil fixé \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Modèle de consentement}
 \label{sec:consentement}
-% TODO : quel modèle de consentement choisir : large, spécifique ou dynamique ? Justifier au regard de l'EPTC 2 et de la Loi 25.
-% TODO : retrait du consentement d'un patient : arrêt de l'usage futur seulement, ou retrait de sa contribution au modèle ? Informer d'avance que les contributions passées ne peuvent être retirées (EPTC 2, art. 3.1). Vérifier si la Loi 5 (renseignements de santé) s'applique en plus de la Loi 25. Lien avec \cref{sec:retrait-desapprentissage}.
-\arediger{consentement}
 
-\subsubsection{Usages secondaires du modèle}
-\label{sec:usages-secondaires}
-% TODO : quels usages secondaires du modèle sont envisageables, et lesquels doivent être encadrés ou interdits ?
-\arediger{usages secondaires}
+\begin{table}[htb]
+  \centering
+  \caption{Comparaison des modèles de consentement}
+  \label{tab:consentement}
+  \begin{tabularx}{\textwidth}{@{}p{0.26\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Critère} & \textbf{Large} & \textbf{Spécifique} & \textbf{Dynamique} \\
+    \midrule
+    Faisabilité sur 12 sites & Bonne & Faible & Moyenne (plateforme requise) \\
+    Autonomie du patient & Faible pour les usages imprévus & Élevée & Élevée \\
+    Usages futurs du modèle & Couverts, vaguement & Non couverts & Couverts au cas par cas \\
+    Finalité déclarée (Loi~25) & Fragile & Bonne & Bonne \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
-\subsubsection{Proposition d'un protocole de gouvernance}
-\label{sec:protocole-gouvernance}
-% TODO : proposer un protocole de gouvernance (instances, rôles, décisions, rôle des CER et des instances autochtones).
-\arediger{protocole de gouvernance}
+La dérogation au consentement pour usage secondaire (\eptc{}, art.~5.5A) ne
+suffit pas : elle ne couvre ni les usages futurs du modèle ni le consentement
+collectif. Pour les communautés de Premières Nations, le chapitre~9 exige un
+engagement communautaire en plus du consentement individuel.
 
+\textbf{Recommandation : un modèle hybride.} Un consentement large encadré
+pour l'entraînement, avec une liste fermée de finalités et d'exclusions
+(assurance, emploi, usage commercial non approuvé) ; un volet dynamique pour
+tout nouvel usage ; un accord collectif préalable de chaque communauté
+(\cref{sec:entente}) ; des documents disponibles sur papier et oralement.
+
+\subsubsection{Usages secondaires}
+\label{sec:usages}
+
+Une fois entraîné, le modèle peut servir à des fins que les patients n'ont
+pas envisagées : tarification d'assurance, rationnement de soins, produit
+commercial, réentraînement pour une autre maladie. Ce glissement de finalité
+contrevient à la Loi~25 (usage limité aux fins déclarées) et à l'\eptc{}
+(examen par un \ac{CER} de tout usage substantiellement différent). Comme le
+modèle peut encore révéler de l'information (\cref{sec:risques}), il ne peut
+pas être traité comme un simple logiciel. Les règles d'accès externes sont
+définies à la \cref{sec:acces-externe}.
+
+\subsubsection{Protocole de gouvernance}
+\label{sec:gouvernance}
+
+Ces risques exigent une gouvernance continue, pas un examen unique au
+départ :
+
+\begin{enumerate}
+  \item \textbf{Comité du consortium} : un représentant par établissement,
+  un siège par communauté de Premières Nations avec veto sur ce qui la
+  concerne, un représentant des patients. Il fixe le $\varepsilon$ maximal
+  et approuve tout nouvel usage.
+
+  \item \textbf{\acs{CER} référent} pour l'évaluation multicentrique (\eptc{},
+  ch.~8), les \acs{CER} locaux et instances autochtones gardant leur pouvoir
+  d'approbation.
+
+  \item \textbf{\acs{EFVP}} (\acl{EFVP})
+  avant tout nouvel usage ou toute communication externe, comme l'exige la
+  Loi~25.
+
+  \item \textbf{Audit d'attaque} avant chaque version, et procédure de
+  déclaration des incidents de confidentialité.
+\end{enumerate}
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=\textwidth]{cycle_approbation.png}
+  \caption{Cycle d'approbation d'un nouvel usage ou d'une nouvelle version
+  du modèle}
+  \label{fig:cycle}
+\end{figure}
+
+Un refus à n'importe quelle étape, ou un audit qui dépasse le seuil, renvoie
+la demande à l'équipe ; seule une version qui passe les quatre contrôles est
+diffusée et consignée (\cref{fig:cycle}).
+
+% =========================================================================
 \subsection{Équité, diversité et inclusion (ÉDI)}
 \label{sec:edi}
+\acuse{EDI}
 
 \subsubsection{Agrégation pondérée et petits sites}
-\label{sec:edi-petits-sites}
-% TODO : l'agrégation pondérée par la taille marginalise-t-elle les petits sites ?
-\arediger{petits sites}
+\label{sec:agregation}
+
+Avec \ac{FedAvg} pondéré par la taille \cite{mcmahanCommunicationEfficientLearningDeep2023}, un hôpital qui
+compte 20~fois plus de patients qu'un centre de Premières Nations pèse
+20~fois plus dans le modèle. Comme les populations diffèrent entre sites
+(prévalence, comorbidités, accès aux soins), le modèle risque d'être moins
+fiable là où le diabète est le plus présent. Trois correctifs sont
+possibles : une agrégation équitable comme q-FFL \cite{liFairResourceAllocation2020}, une
+personnalisation locale, ou un poids plancher par site. Chacun coûte un peu
+de performance moyenne ; ce compromis est un choix de valeurs à décider avec
+les sites.
 
 \subsubsection{Performance par sous-groupe}
-\label{sec:edi-sous-groupes}
-% TODO : le modèle performe-t-il également pour chaque sous-groupe ? Comment le mesurer ?
-\arediger{sous-groupes}
+\label{sec:sousgroupes}
 
-\subsubsection{Prévention de la stigmatisation}
-\label{sec:edi-stigmatisation}
-% TODO : comment éviter la stigmatisation des communautés plus touchées par le diabète ?
-\arediger{stigmatisation}
+Une bonne performance moyenne peut cacher des écarts graves : un algorithme
+américain sous-estimait les besoins des patients noirs parce qu'il utilisait
+les coûts passés comme indicateur \cite{obermeyerDissectingRacialBias2019}. FédéSanté doit
+donc publier sa sensibilité et sa calibration par site et par sous-groupe
+(sexe, âge, milieu rural, appartenance à une Première Nation si la
+communauté l'autorise). Ces variables sensibles restent sur chaque site et
+seuls les résultats agrégés sont partagés, ce qui concilie mesure de
+l'équité et minimisation des données. L'écart acceptable entre groupes est
+fixé avec les communautés et publié dans la fiche de modèle (\cref{sec:model-card}).
+
+\subsubsection{Éviter la stigmatisation}
+\label{sec:stigmatisation}
+
+Les Premières Nations sont plus touchées par le diabète de type~2. Publier
+ces écarts sans précaution renforce un récit déficitaire, un préjudice
+collectif reconnu par l'\eptc{} (ch.~9). Trois mesures : relier tout écart
+aux déterminants sociaux et historiques de la santé ; ne publier aucun
+résultat par communauté sans l'approbation de ses instances (\cref{sec:entente}) ;
+interpréter les résultats avec la communauté avant leur diffusion.
+
+\subsubsection{Inclusion dans la gouvernance}
+\label{sec:inclusion}
+
+Fournir des données sans participer aux décisions reproduit le rapport
+inégal que la souveraineté des données veut corriger. Nous recommandons une
+voix par établissement au comité (et non un poids selon la taille), un veto
+des communautés sur ce qui les concerne, un soutien technique et financier
+aux petits sites, et des documents en langage clair, traduits dans les
+langues des communautés qui le demandent.
+
+% =========================================================================
+\subsection{Synthèse}
+\label{sec:edi-synthese}
+
+Le tableau~\ref{tab:synthese} résume les enjeux et les recommandations de
+cette section.
+
+\begin{table}[htb]
+  \centering
+  \caption{Synthèse des enjeux et recommandations}
+  \label{tab:synthese}
+  \begin{tabularx}{\textwidth}{@{}p{0.30\textwidth} >{\raggedright\arraybackslash}X p{0.12\textwidth}@{}}
+    \toprule
+    \textbf{Enjeu} & \textbf{Recommandation} & \textbf{Section} \\
+    \midrule
+    Mises à jour ré-identifiantes & Les traiter comme renseignements de santé ; EFVP & \ref{sec:promesse}, \ref{sec:gouvernance} \\
+    Attaques par inférence et reconstruction & $\varepsilon$ plafonné, agrégation sécurisée, audit & \ref{sec:risques} \\
+    Consentement et usages futurs & Consentement hybride, accord collectif & \ref{sec:consentement}, \ref{sec:entente} \\
+    Dérive de finalité & Finalités fermées, approbation comité et CER & \ref{sec:usages}, \ref{sec:acces-externe} \\
+    Petits sites marginalisés & Agrégation équitable ou poids plancher & \ref{sec:agregation} \\
+    Écarts entre sous-groupes & Métriques publiées par groupe & \ref{sec:sousgroupes}, \ref{sec:model-card} \\
+    Stigmatisation & Recadrage, publication approuvée & \ref{sec:stigmatisation}, \ref{sec:entente} \\
+    Participation inégale & Une voix par site, veto des communautés & \ref{sec:inclusion}, \ref{sec:entente} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% Garde le tableau de synthèse dans la section 5
+\FloatBarrier
+
+% =========================================================================
