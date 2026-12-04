@@ -20,23 +20,23 @@ Les données ne quittent jamais l'établissement: seuls des apprentissages prot�
 \begin{itemize}
 	\item 12 établissements (hôpitaux universitaires, cliniques régionales et 3 centres de santé de Premières Nations) participent, dont au moins un au Québec.
 	\item Un serveur coordinateur orchestre le travail, mais ne voit jamais les dossiers des patients.
-	\item Chaque établissement garde ses données dans son environnement sécurisé et dispose de l'approbation de son \ac{CER}.
+	\item Chaque établissement garde ses données dans son environnement sécurisé et dispose de l'approbation de son \ac{CER}~\cite{Loi25ProtectionRenseignements}.
 \end{itemize}
 
-Déroulement d'un tour:
+Le déroulement d'un tour d'entraînement fédéré se fait en trois étapes~\cite{onenApprentissageAutomatiqueFedere2022}:
 \begin{itemize}
-	\item Le serveur envoie le modèle actuel à chaque établissement.
-	\item Chaque établissement l'améliore localement avec ses propres données.
-	\item Chaque établissement renvoie uniquement son \enquote{apprentissage}, protégé et chiffré.
-	\item Le serveur combine ces apprentissages pour créer un modèle amélioré.
+	\item l'entraînement du modèle est effectué localement dans les hôpitaux à partir d'une initialisation commune;
+	\item les paramètres du modèle qui en résultent sont ensuite partagés (au lieu des données) et agrégés, pour définir un modèle global;
+	\item le modèle global est retransmis aux hôpitaux pour initier une nouvelle étape d'entraînement local.
 \end{itemize}
+Sous certaines conditions mathématiques, la convergence de cette procédure est garantie et le modèle global final représente un consensus optimal entre les modèles des différents participants.
 
 
 \subsection{Agrégation: FedAvg pondéré par la taille des sites}
 \label{sec:fedavg}
 
 L'agrégation est l'étape où le serveur combine les apprentissages des 12 établissements en un seul modèle.
-\ac{FedAvg} fait une moyenne des modèles reçus, et la pondération par la taille donne à chaque établissement un poids proportionnel à son nombre de dossiers.\\
+\ac{FedAvg} fait une moyenne des modèles reçus~\cite{onenApprentissageAutomatiqueFedere2022}, et la pondération par la taille donne à chaque établissement un poids proportionnel à son nombre de dossiers.\\
 \textbf{Pourquoi ce choix?}
 \begin{itemize}
 \item Le modèle reflète mieux l'ensemble des données disponibles: un site avec peu de dossiers ne peut pas tirer le modèle dans une mauvaise direction à cause d'un petit échantillon.
@@ -47,7 +47,7 @@ L'agrégation est l'étape où le serveur combine les apprentissages des 12 éta
 \textbf{Limites}:
 
 \begin{itemize}
-\item \ac{EDI}: les petits établissements, souvent associés à des populations régionales, rurales, minoritaires ou autochtones, sont moins représentés. Le modèle risque d'être moins performant pour ces groupes, ce qui entre en tension avec le principe de justice de  l'\eptc{}.
+\item \ac{EDI}: les petits établissements, souvent associés à des populations régionales, rurales, minoritaires ou autochtones, sont moins représentés. Le modèle risque d'être moins performant pour ces groupes, ce qui entre en tension avec le principe de justice de l'\eptc{}~\cite{gouvernementducanadaEPTC2022Chapitre2023}.
 \item Données hétérogènes: si les populations et les pratiques cliniques diffèrent d'un site à l'autre, la moyenne peut donner un modèle \enquote{moyen} qui convient mal à certains sites.
 \item Dépendance aux grands sites: si un grand site fournit des données de moindre qualité, le modèle entier en souffre. À l'inverse, la perte d'un grand site (retrait, panne) change fortement le résultat.
 \item Effet combiné avec la \ac{DP}: le bruit ajouté pèse relativement plus sur les petits établissements, qui sont ainsi désavantagés deux fois (poids faible et mise à jour plus bruitée).
@@ -65,7 +65,7 @@ L'agrégation est l'étape où le serveur combine les apprentissages des 12 éta
 \subsection{Paramètres de confidentialité différentielle}
 \label{sec:parametres-dp}
 
-La \ac{DP} ajoute un \enquote{brouillage} mathématique contrôlé aux résultats que chaque établissement envoie.
+La \ac{DP} ajoute un \enquote{brouillage}~\cite{onenApprentissageAutomatiqueFedere2022} mathématique contrôlé aux résultats que chaque établissement envoie.
 L'objectif est que le modèle obtenu soit pratiquement le même avec ou sans un patient donné:
 on ne peut donc pas deviner si une personne précise a participé aux données. C'est un peu comme cacher une voix dans une foule.
 
@@ -86,7 +86,7 @@ on ne peut donc pas deviner si une personne précise a participé aux données. 
 
 \textbf{Mesures complémentaires:}
 \begin{itemize}
-	\item  Pseudonymisation locale: chaque établissement remplace les identifiants directs (nom, numéro d'assurance maladie, adresse) par un code. La table de correspondance reste sous clé dans l'établissement. Les données demeurent des renseignements personnels au sens de la \loivingtcinq{}.
+	\item  Pseudonymisation locale: chaque établissement remplace les identifiants directs (nom, numéro d'assurance maladie, adresse) par un code. La table de correspondance reste sous clé dans l'établissement. Les données demeurent des renseignements personnels au sens de la \loivingtcinq{}~\cite{Loi25ProtectionRenseignements}.
 	\item  Minimisation des renseignements collectés: on ne retient que les variables nécessaires à la recherche, avec une précision réduite (tranches d'âge, région plutôt que code postal complet) et une durée de conservation limitée.
 	\item  Agrégation sécurisée: les mises à jour sont masquées de sorte que le serveur ne voit que leur somme, jamais la contribution d'un établissement pris isolément.	
 \end{itemize}
@@ -95,7 +95,7 @@ on ne peut donc pas deviner si une personne précise a participé aux données. 
 \begin{itemize}
 	\item $\varepsilon$= 3 est une protection modérée, non absolue. Il n'existe pas de seuil universel \enquote{sûr} : le choix doit être justifié.
 	\item La garantie porte en général sur un enregistrement. Un patient présent dans plusieurs dossiers est moins bien protégé, sauf si la protection est définie au niveau du patient.
-	\item La \ac{DP} ne remplace ni le consentement, ni la gouvernance, ni les exigences de l'\eptc{} et de la \loivingtcinq{}. Elle ne rend pas non plus automatiquement les données \enquote{anonymes} au sens du règlement québécois, ce qui est à démontrer.
+	\item La \ac{DP} ne remplace ni le consentement, ni la gouvernance, ni les exigences de l'\eptc{}~\cite{gouvernementducanadaEPTC2022Chapitre2023} et de la \loivingtcinq{}~\cite{Loi25ProtectionRenseignements}. Elle ne rend pas non plus automatiquement les données \enquote{anonymes} au sens du règlement québécois, ce qui est à démontrer.
 	\item Une protection plus forte peut masquer des écarts de performance entre sous-groupes: il faut les mesurer explicitement (ÉDI).
 \end{itemize}
 La \acl{DP} protège les résultats transmis, la pseudonymisation protège les données d'entrée et la minimisation réduit ce qu'on détient. 
