@@ -13,12 +13,96 @@
 
 \subsection{Architecture fédérée}
 \label{sec:architecture}
-\arediger{architecture}
 
-\subsection{Agrégation : FedAvg pondéré par la taille des sites}
+Plusieurs établissements de santé entraînent ensemble un même modèle d'analyse sans jamais se transmettre les dossiers des patients. Seuls des résultats d'apprentissage protégés circulent.
+
+Les données ne quittent jamais l'établissement: seuls des apprentissages protégés quittent les établissements.
+\begin{itemize}
+	\item 12 établissements (hôpitaux universitaires, cliniques régionales et 3 centres de santé de Premières Nations) participent, dont au moins un au Québec.
+	\item Un serveur coordinateur orchestre le travail, mais ne voit jamais les dossiers des patients.
+	\item Chaque établissement garde ses données dans son environnement sécurisé et dispose de l'approbation de son \ac{CER}~\cite{Loi25ProtectionRenseignements}.
+\end{itemize}
+
+Le déroulement d'un tour d'entraînement fédéré se fait en trois étapes~\cite{onenApprentissageAutomatiqueFedere2022}:
+\begin{itemize}
+	\item l'entraînement du modèle est effectué localement dans les hôpitaux à partir d'une initialisation commune;
+	\item les paramètres du modèle qui en résultent sont ensuite partagés (au lieu des données) et agrégés, pour définir un modèle global;
+	\item le modèle global est retransmis aux hôpitaux pour initier une nouvelle étape d'entraînement local.
+\end{itemize}
+Sous certaines conditions mathématiques, la convergence de cette procédure est garantie et le modèle global final représente un consensus optimal entre les modèles des différents participants.
+
+
+\subsection{Agrégation: FedAvg pondéré par la taille des sites}
 \label{sec:fedavg}
-\arediger{agrégation}
+
+L'agrégation est l'étape où le serveur combine les apprentissages des 12 établissements en un seul modèle.
+\ac{FedAvg} fait une moyenne des modèles reçus~\cite{onenApprentissageAutomatiqueFedere2022}, et la pondération par la taille donne à chaque établissement un poids proportionnel à son nombre de dossiers.\\
+\textbf{Pourquoi ce choix?}
+\begin{itemize}
+\item Le modèle reflète mieux l'ensemble des données disponibles: un site avec peu de dossiers ne peut pas tirer le modèle dans une mauvaise direction à cause d'un petit échantillon.
+\item C'est l'approche de référence en apprentissage fédéré, simple à expliquer, à vérifier et à reproduire.
+\item Elle est stable et peu coûteuse: un seul calcul de moyenne par tour, sans échange supplémentaire entre établissements.
+\end{itemize}
+
+\textbf{Limites}:
+
+\begin{itemize}
+\item \ac{EDI}: les petits établissements, souvent associés à des populations régionales, rurales, minoritaires ou autochtones, sont moins représentés. Le modèle risque d'être moins performant pour ces groupes, ce qui entre en tension avec le principe de justice de l'\eptc{}~\cite{gouvernementducanadaEPTC2022Chapitre2023}.
+\item Données hétérogènes: si les populations et les pratiques cliniques diffèrent d'un site à l'autre, la moyenne peut donner un modèle \enquote{moyen} qui convient mal à certains sites.
+\item Dépendance aux grands sites: si un grand site fournit des données de moindre qualité, le modèle entier en souffre. À l'inverse, la perte d'un grand site (retrait, panne) change fortement le résultat.
+\item Effet combiné avec la \ac{DP}: le bruit ajouté pèse relativement plus sur les petits établissements, qui sont ainsi désavantagés deux fois (poids faible et mise à jour plus bruitée).
+\item Information sur la taille: chaque site doit déclarer son nombre de dossiers. Cette donnée est peu sensible, mais elle fait partie de l'analyse de risques.
+\end{itemize}
+
+\textbf{Pistes d'atténuation possibles:}
+\begin{itemize}
+\item Plafonner le poids maximal d'un établissement pour limiter la dominance des grands sites.
+\item Combiner pondération par la taille et pondération égale (compromis entre efficacité et équité).
+\item Mesurer et publier la performance du modèle par établissement et par sous-groupe de population, et fixer un seuil d'écart acceptable avant diffusion.
+\item Impliquer les petits établissements dans la gouvernance du projet (comité de pilotage, droit de regard sur les critères d'arrêt).
+\end{itemize}
 
 \subsection{Paramètres de confidentialité différentielle}
 \label{sec:parametres-dp}
-\arediger{paramètres $\varepsilon$, $\delta$, écrêtage, bruit}
+
+La \ac{DP} ajoute un \enquote{brouillage}~\cite{onenApprentissageAutomatiqueFedere2022} mathématique contrôlé aux résultats que chaque établissement envoie.
+L'objectif est que le modèle obtenu soit pratiquement le même avec ou sans un patient donné:
+on ne peut donc pas deviner si une personne précise a participé aux données. C'est un peu comme cacher une voix dans une foule.
+
+\textbf{Comment ça fonctionne dans chaque établissement, avant l'envoi:}
+\begin{itemize}
+	\item  Limiter l'influence de chaque patient (écrêtage): on plafonne l'effet qu'un seul dossier peut avoir sur la mise à jour du modèle. Un cas très atypique ne peut donc pas laisser de trace marquée.
+	\item  Ajouter du bruit: on ajoute un bruit aléatoire de type gaussien, proportionné à ce plafond, à la mise à jour avant de l'envoyer au serveur.
+	\item  Suivre le budget: à chaque tour, une partie du budget de confidentialité est consommée. Quand il est épuisé, l'entraînement s'arrête.
+\end{itemize}
+
+\textbf{Compromis à retenir:} plus la protection est forte, moins le modèle est précis. Il faut trouver un équilibre entre vie privée et utilité scientifique.
+\begin{itemize}
+	\item  Un $\varepsilon$ plus petit ou plus de bruit: meilleure protection, modèle moins précis.
+	\item  Un plafond d'influence trop bas: le modèle apprend mal les cas rares; trop haut: il faut plus de bruit.
+	\item  Moins de tours d'entraînement: le budget est consommé plus lentement, mais le modèle risque de moins bien converger.
+\end{itemize}	
+	
+
+\textbf{Mesures complémentaires:}
+\begin{itemize}
+	\item  Pseudonymisation locale: chaque établissement remplace les identifiants directs (nom, numéro d'assurance maladie, adresse) par un code. La table de correspondance reste sous clé dans l'établissement. Les données demeurent des renseignements personnels au sens de la \loivingtcinq{}~\cite{Loi25ProtectionRenseignements}.
+	\item  Minimisation des renseignements collectés: on ne retient que les variables nécessaires à la recherche, avec une précision réduite (tranches d'âge, région plutôt que code postal complet) et une durée de conservation limitée.
+	\item  Agrégation sécurisée: les mises à jour sont masquées de sorte que le serveur ne voit que leur somme, jamais la contribution d'un établissement pris isolément.	
+\end{itemize}
+
+\textbf{Limites:}
+\begin{itemize}
+	\item $\varepsilon$= 3 est une protection modérée, non absolue. Il n'existe pas de seuil universel \enquote{sûr} : le choix doit être justifié.
+	\item La garantie porte en général sur un enregistrement. Un patient présent dans plusieurs dossiers est moins bien protégé, sauf si la protection est définie au niveau du patient.
+	\item La \ac{DP} ne remplace ni le consentement, ni la gouvernance, ni les exigences de l'\eptc{}~\cite{gouvernementducanadaEPTC2022Chapitre2023} et de la \loivingtcinq{}~\cite{Loi25ProtectionRenseignements}. Elle ne rend pas non plus automatiquement les données \enquote{anonymes} au sens du règlement québécois, ce qui est à démontrer.
+	\item Une protection plus forte peut masquer des écarts de performance entre sous-groupes: il faut les mesurer explicitement (ÉDI).
+\end{itemize}
+La \acl{DP} protège les résultats transmis, la pseudonymisation protège les données d'entrée et la minimisation réduit ce qu'on détient. 
+Ces trois mesures se complètent, mais aucune ne dispense du cadre éthique et légal.
+
+
+
+
+
+
