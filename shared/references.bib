@@ -1,3 +1,19 @@
+@inproceedings{abadiDeepLearningDifferential2016,
+  title = {Deep {{Learning}} with {{Differential Privacy}}},
+  booktitle = {Proceedings of the 2016 {{ACM SIGSAC Conference}} on {{Computer}} and {{Communications Security}}},
+  author = {Abadi, Martin and Chu, Andy and Goodfellow, Ian and McMahan, H. Brendan and Mironov, Ilya and Talwar, Kunal and Zhang, Li},
+  year = 2016,
+  month = oct,
+  pages = {308--318},
+  publisher = {ACM},
+  address = {Vienna Austria},
+  doi = {10.1145/2976749.2978318},
+  url = {https://dl.acm.org/doi/10.1145/2976749.2978318},
+  urldate = {2026-11-30},
+  isbn = {978-1-4503-4139-4},
+  langid = {english}
+}
+
 @book{assembleedespremieresnationsquebec-labradorProtocoleRecherchePremieres2014,
   title = {{Protocole de recherche des Premi\`eres Nations au Qu\'ebec et au Labrador}},
   author = {{Assembl\'ee des Premi\`eres Nations Qu\'ebec-Labrador}},
@@ -5,6 +21,23 @@
   publisher = {APNQL},
   address = {Wendake, QC},
   langid = {french}
+}
+
+@misc{bagdasaryanDifferentialPrivacyHas2019,
+  title = {Differential {{Privacy Has Disparate Impact}} on {{Model Accuracy}}},
+  author = {Bagdasaryan, Eugene and Shmatikov, Vitaly},
+  year = 2019,
+  month = oct,
+  number = {arXiv:1905.12101},
+  eprint = {1905.12101},
+  primaryclass = {cs.LG},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.1905.12101},
+  url = {http://arxiv.org/abs/1905.12101},
+  urldate = {2026-11-30},
+  abstract = {Differential privacy (DP) is a popular mechanism for training machine learning models with bounded leakage about the presence of specific points in the training data. The cost of differential privacy is a reduction in the model's accuracy. We demonstrate that in the neural networks trained using differentially private stochastic gradient descent (DP-SGD), this cost is not borne equally: accuracy of DP models drops much more for the underrepresented classes and subgroups. For example, a gender classification model trained using DP-SGD exhibits much lower accuracy for black faces than for white faces. Critically, this gap is bigger in the DP model than in the non-DP model, i.e., if the original model is unfair, the unfairness becomes worse once DP is applied. We demonstrate this effect for a variety of tasks and models, including sentiment analysis of text and image classification. We then explain why DP training mechanisms such as gradient clipping and noise addition have disproportionate effect on the underrepresented and more complex subgroups, resulting in a disparate reduction of model accuracy.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Cryptography and Security,Computer Science - Machine Learning,Statistics - Machine Learning}
 }
 
 @article{boscarinoFederatedLearningIndigenous2022,
@@ -47,13 +80,20 @@
   month = jul,
   journal = {npj Digital Medicine},
   volume = {8},
-  number = {1},
+  number = {01},
   pages = {427},
   issn = {2398-6352},
   doi = {10.1038/s41746-025-01836-3},
   url = {https://www.nature.com/articles/s41746-025-01836-3},
   urldate = {2026-11-30},
   langid = {english}
+}
+
+@article{EditeurOfficielQuebec2026,
+  title = {{\'Editeur officiel du Qu\'ebec}},
+  year = 2026,
+  langid = {french},
+  file = {C:\Users\dandr\Zotero\storage\QDS7VG96\2026 - Éditeur officiel du Québec.pdf}
 }
 
 @article{gebruDatasheetsDatasets2021,
@@ -110,6 +150,23 @@
   langid = {english}
 }
 
+@misc{liFairResourceAllocation2020,
+  title = {Fair {{Resource Allocation}} in {{Federated Learning}}},
+  author = {Li, Tian and Sanjabi, Maziar and Beirami, Ahmad and Smith, Virginia},
+  year = 2020,
+  month = feb,
+  number = {arXiv:1905.10497},
+  eprint = {1905.10497},
+  primaryclass = {cs.LG},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.1905.10497},
+  url = {http://arxiv.org/abs/1905.10497},
+  urldate = {2026-11-30},
+  abstract = {Federated learning involves training statistical models in massive, heterogeneous networks. Naively minimizing an aggregate loss function in such a network may disproportionately advantage or disadvantage some of the devices. In this work, we propose q-Fair Federated Learning (q-FFL), a novel optimization objective inspired by fair resource allocation in wireless networks that encourages a more fair (specifically, a more uniform) accuracy distribution across devices in federated networks. To solve q-FFL, we devise a communication-efficient method, q-FedAvg, that is suited to federated networks. We validate both the effectiveness of q-FFL and the efficiency of q-FedAvg on a suite of federated datasets with both convex and non-convex models, and show that q-FFL (along with q-FedAvg) outperforms existing baselines in terms of the resulting fairness, flexibility, and efficiency.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Machine Learning,Statistics - Machine Learning}
+}
+
 @techreport{LignesDirectricesPrealables,
   title = {Lignes Directrices Pr\'ealables \`a La Mise En March\'e Pour Les Instruments M\'edicaux Fond\'es Sur l'apprentissage Machine},
   year = 2026,
@@ -119,24 +176,53 @@
   url = {https://www.canada.ca/fr/sante-canada/services/medicaments-produits-sante/instruments-medicaux/information-demandes/lignes-directrices/prealables-mise-marche-instruments-medicaux-fondes-apprentissage-machine.html}
 }
 
-@misc{Loi25ProtectionRenseignements,
-  title = {{Loi sur la protection des renseignements personnels dans le secteur priv\'e}},
-  author = {{L\'egis Qu\'ebec}},
-  url = {https://www.legisquebec.gouv.qc.ca/fr/document/lc/p-39.1},
-  urldate = {2026-11-28},
-  langid = {fre},
-  file = {C:\Users\dandr\Zotero\storage\SW9Z5XRH\p-39.html}
+@misc{mcmahanCommunicationEfficientLearningDeep2023,
+  title = {Communication-{{Efficient Learning}} of {{Deep Networks}} from {{Decentralized Data}}},
+  author = {McMahan, H. Brendan and Moore, Eider and Ramage, Daniel and Hampson, Seth and y Arcas, Blaise Ag{\"u}era},
+  year = 2023,
+  month = jan,
+  number = {arXiv:1602.05629},
+  eprint = {1602.05629},
+  primaryclass = {cs.LG},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.1602.05629},
+  url = {http://arxiv.org/abs/1602.05629},
+  urldate = {2026-11-27},
+  abstract = {Modern mobile devices have access to a wealth of data suitable for learning models, which in turn can greatly improve the user experience on the device. For example, language models can improve speech recognition and text entry, and image models can automatically select good photos. However, this rich data is often privacy sensitive, large in quantity, or both, which may preclude logging to the data center and training there using conventional approaches. We advocate an alternative that leaves the training data distributed on the mobile devices, and learns a shared model by aggregating locally-computed updates. We term this decentralized approach Federated Learning. We present a practical method for the federated learning of deep networks based on iterative model averaging, and conduct an extensive empirical evaluation, considering five different model architectures and four datasets. These experiments demonstrate the approach is robust to the unbalanced and non-IID data distributions that are a defining characteristic of this setting. Communication costs are the principal constraint, and we show a reduction in required communication rounds by 10-100x as compared to synchronized stochastic gradient descent.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Machine Learning},
+  file = {C:\Users\dandr\Zotero\storage\PWDYVM2C\McMahan et al. - 2023 - Communication-Efficient Learning of Deep Networks from Decentralized Data.pdf}
 }
 
-@inproceedings{mcmahanCommunicationEfficientLearningDeep2023,
-  author = {Brendan McMahan and Eider Moore and Daniel Ramage and Seth Hampson and Blaise Agüera y Arcas},
-  title = {Communication-Efficient Learning of Deep Networks from Decentralized Data},
-  booktitle = {Proceedings of the 20th International Conference on Artificial Intelligence and Statistics},
-  series = {Proceedings of Machine Learning Research},
-  volume = {54},
-  pages = {1273--1282},
-  year = {2017},
-  url = {https://proceedings.mlr.press/v54/mcmahan17a.html}
+@inproceedings{melisExploitingUnintendedFeature2019,
+  title = {Exploiting {{Unintended Feature Leakage}} in {{Collaborative Learning}}},
+  booktitle = {2019 {{IEEE Symposium}} on {{Security}} and {{Privacy}} ({{SP}})},
+  author = {Melis, Luca and Song, Congzheng and De Cristofaro, Emiliano and Shmatikov, Vitaly},
+  year = 2019,
+  month = may,
+  pages = {691--706},
+  publisher = {IEEE},
+  address = {San Francisco, CA, USA},
+  doi = {10.1109/SP.2019.00029},
+  url = {https://ieeexplore.ieee.org/document/8835269/},
+  urldate = {2026-11-30},
+  copyright = {https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html},
+  isbn = {978-1-5386-6660-9}
+}
+
+@inproceedings{mironovRenyiDifferentialPrivacy2017,
+  title = {R\'enyi {{Differential Privacy}}},
+  booktitle = {2017 {{IEEE}} 30th {{Computer Security Foundations Symposium}} ({{CSF}})},
+  author = {Mironov, Ilya},
+  year = 2017,
+  month = aug,
+  pages = {263--275},
+  publisher = {IEEE},
+  address = {Santa Barbara, CA},
+  doi = {10.1109/CSF.2017.11},
+  url = {https://ieeexplore.ieee.org/document/8049725/},
+  urldate = {2026-11-30},
+  isbn = {978-1-5386-3217-8}
 }
 
 @inproceedings{mitchellModelCardsModel2019,
@@ -155,6 +241,68 @@
   archiveprefix = {arXiv},
   keywords = {Computer Science - Artificial Intelligence,Computer Science - Machine Learning},
   file = {C\:\\Users\\dandr\\Zotero\\storage\\E7FPT3AG\\Mitchell et al. - 2019 - Model Cards for Model Reporting.pdf;C\:\\Users\\dandr\\Zotero\\storage\\E3X2YJVS\\1810.html}
+}
+
+@article{obermeyerDissectingRacialBias2019,
+  title = {Dissecting Racial Bias in an Algorithm Used to Manage the Health of Populations},
+  author = {Obermeyer, Ziad and Powers, Brian and Vogeli, Christine and Mullainathan, Sendhil},
+  year = 2019,
+  month = oct,
+  journal = {Science},
+  volume = {366},
+  number = {6464},
+  pages = {447--453},
+  issn = {0036-8075, 1095-9203},
+  doi = {10.1126/science.aax2342},
+  url = {https://www.science.org/doi/10.1126/science.aax2342},
+  urldate = {2026-12-04},
+  abstract = {Racial bias in health algorithms                            The U.S. health care system uses commercial algorithms to guide health decisions. Obermeyer               et al.               find evidence of racial bias in one widely used algorithm, such that Black patients assigned the same level of risk by the algorithm are sicker than White patients (see the Perspective by Benjamin). The authors estimated that this racial bias reduces the number of Black patients identified for extra care by more than half. Bias occurs because the algorithm uses health costs as a proxy for health needs. Less money is spent on Black patients who have the same level of need, and the algorithm thus falsely concludes that Black patients are healthier than equally sick White patients. Reformulating the algorithm so that it no longer uses costs as a proxy for needs eliminates the racial bias in predicting who needs extra care.                                         Science               , this issue p.               447               ; see also p.               421                        ,              A health algorithm that uses health costs as a proxy for health needs leads to racial bias against Black patients.           ,              Health systems rely on commercial prediction algorithms to identify and help patients with complex health needs. We show that a widely used algorithm, typical of this industry-wide approach and affecting millions of patients, exhibits significant racial bias: At a given risk score, Black patients are considerably sicker than White patients, as evidenced by signs of uncontrolled illnesses. Remedying this disparity would increase the percentage of Black patients receiving additional help from 17.7 to 46.5\%. The bias arises because the algorithm predicts health care costs rather than illness, but unequal access to care means that we spend less money caring for Black patients than for White patients. Thus, despite health care cost appearing to be an effective proxy for health by some measures of predictive accuracy, large racial biases arise. We suggest that the choice of convenient, seemingly effective proxies for ground truth can be an important source of algorithmic bias in many contexts.},
+  langid = {english},
+  file = {C:\Users\dandr\Zotero\storage\GZCSZ9IW\Obermeyer et al. - 2019 - Dissecting racial bias in an algorithm used to manage the health of populations.pdf}
+}
+
+@article{onenApprentissageAutomatiqueFedere2022,
+  title = {{Apprentissage automatique f\'ed\'er\'e pour l'IA collaborative dans le secteur de la sant\'e}},
+  author = {{\"O}nen, Melek and Cremonesi, Francesco and Lorenzi, Marco},
+  year = 2022,
+  journal = {Revue internationale de droit \'economique},
+  volume = {t.XXXVI},
+  number = {3},
+  pages = {95--113},
+  publisher = {Association internationale de droit \'economique},
+  address = {Louvain-la-Neuve},
+  doi = {10.3917/ride.363.0095},
+  url = {https://droit.cairn.info/revue-internationale-de-droit-economique-2022-3-page-95?lang=fr},
+  abstract = {L'apprentissage f\'ed\'er\'e ou federated learning (FL) repr\'esente aujourd'hui un paradigme de travail essentiel pour renforcer la recherche en IA tout en garantissant la gouvernance et la confidentialit\'e des donn\'ees gr\^ace \`a des applications d'apprentissage d\'ecentralis\'ees. L'apprentissage f\'ed\'er\'e permet \`a diff\'erents clients d'apprendre conjointement un mod\`ele global sans partager leurs donn\'ees respectives, et est donc particuli\`erement adapt\'e aux applications d'IA contenant des donn\'ees sensibles, comme dans le domaine de la sant\'e.N\'eanmoins, l'utilisation de l'apprentissage f\'ed\'er\'e dans le domaine m\'edical en est actuellement \`a ses d\'ebuts, avec seulement une poign\'ee d'applications pionni\`eres d\'emontr\'ees dans des conditions r\'eelles. L'un des aspects critiques de son application dans des conditions r\'eelles concerne les aspects de s\'ecurit\'e et de s\^uret\'e. Des parties mal intentionn\'ees peuvent intervenir pendant la proc\'edure pour d\'egrader/modifier les performances des mod\`eles ou r\'ecup\'erer des informations sur les donn\'ees d'autres clients. Il existe actuellement une zone grise de menaces potentielles pour la vie priv\'ee associ\'ees au d\'eveloppement et \`a l'exploitation de m\'ethodes complexes d'IA sur des donn\'ees sensibles. Ces menaces apparaissent chaque fois que nous pouvons interf\'erer avec les processus d'apprentissage ou d'exploitation du mod\`ele, afin de recueillir plus d'informations sur les donn\'ees utilis\'ees pour g\'en\'erer un tel mod\`ele.Dans ce travail, nous fournissons une vue d'ensemble des recherches et des d\'efis actuels sur la s\'ecurit\'e et la s\^uret\'e de l'apprentissage f\'ed\'er\'e, avec un accent particulier sur les applications de soins de sant\'e.},
+  langid = {french},
+  keywords = {apprentissage federe,data science,droit de la sante,partage des donnees,securite des donnees}
+}
+
+@misc{R23,
+  title = {{Loi sur la protection des renseignements personnels dans le secteur priv\'e}},
+  author = {{Qu\'ebec}},
+  url = {https://www.legisquebec.gouv.qc.ca/fr/document/lc/p-39.1},
+  urldate = {2026-11-28},
+  langid = {fre},
+  file = {C:\Users\dandr\Zotero\storage\SW9Z5XRH\p-39.html}
+}
+
+@article{R25,
+  title = {Federated {{Unlearning}}: {{A Survey}} on {{Methods}}, {{Design Guidelines}}, and {{Evaluation Metrics}}},
+  shorttitle = {Federated {{Unlearning}}},
+  author = {Romandini, Nicol{\`o} and Mora, Alessio and Mazzocca, Carlo and Montanari, Rebecca and Bellavista, Paolo},
+  year = 2025,
+  month = jul,
+  journal = {IEEE Transactions on Neural Networks and Learning Systems},
+  volume = {36},
+  number = {7},
+  pages = {11697--11717},
+  issn = {2162-237X, 2162-2388},
+  doi = {10.1109/TNNLS.2024.3478334},
+  url = {https://ieeexplore.ieee.org/document/10736348/},
+  urldate = {2026-12-04},
+  copyright = {https://creativecommons.org/licenses/by/4.0/legalcode},
+  file = {C:\Users\dandr\Zotero\storage\NSMARRKS\Romandini et al. - 2025 - Federated Unlearning A Survey on Methods, Design Guidelines, and Evaluation Metrics.pdf}
 }
 
 @article{riekeFutureDigitalHealth2020,
@@ -189,6 +337,23 @@
   isbn = {978-1-5090-5533-3}
 }
 
+@misc{tangFederatedDiabetesPrediction2024,
+  title = {Federated {{Diabetes Prediction}} in {{Canadian Adults Using Real}}-World {{Cross-Province Primary Care Data}}},
+  author = {Tang, Guojun and Black, Jason E. and Williamson, Tyler S. and Drew, Steve H.},
+  year = 2024,
+  month = aug,
+  number = {arXiv:2408.12029},
+  eprint = {2408.12029},
+  primaryclass = {cs.CE},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2408.12029},
+  url = {http://arxiv.org/abs/2408.12029},
+  urldate = {2026-11-30},
+  abstract = {Integrating Electronic Health Records (EHR) and the application of machine learning present opportunities for enhancing the accuracy and accessibility of data-driven diabetes prediction. In particular, developing data-driven machine learning models can provide early identification of patients with high risk for diabetes, potentially leading to more effective therapeutic strategies and reduced healthcare costs. However, regulation restrictions create barriers to developing centralized predictive models. This paper addresses the challenges by introducing a federated learning approach, which amalgamates predictive models without centralized data storage and processing, thus avoiding privacy issues. This marks the first application of federated learning to predict diabetes using real clinical datasets in Canada extracted from the Canadian Primary Care Sentinel Surveillance Network (CPCSSN) without crossprovince patient data sharing. We address class-imbalance issues through downsampling techniques and compare federated learning performance against province-based and centralized models. Experimental results show that the federated MLP model presents a similar or higher performance compared to the model trained with the centralized approach. However, the federated logistic regression model showed inferior performance compared to its centralized peer.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Artificial Intelligence,Computer Science - Computational Engineering Finance and Science}
+}
+
 @article{topolHighperformanceMedicineConvergence2019,
   title = {High-Performance Medicine: The Convergence of Human and Artificial Intelligence},
   shorttitle = {High-Performance Medicine},
@@ -211,6 +376,19 @@
   author = {Yapi, N'dah Daniel},
   year = 2026,
   publisher = {Universit\'e du Qu\'ebec en Outaouais}
+}
+
+@misc{zhuDeepLeakageGradients2019,
+  title = {Deep {{Leakage}} from {{Gradients}}},
+  author = {Zhu, Ligeng and Liu, Zhijian and Han, Song},
+  year = 2019,
+  publisher = {arXiv},
+  doi = {10.48550/ARXIV.1906.08935},
+  url = {https://arxiv.org/abs/1906.08935},
+  urldate = {2026-12-04},
+  abstract = {Exchanging gradients is a widely used method in modern multi-node machine learning system (e.g., distributed training, collaborative learning). For a long time, people believed that gradients are safe to share: i.e., the training data will not be leaked by gradient exchange. However, we show that it is possible to obtain the private training data from the publicly shared gradients. We name this leakage as Deep Leakage from Gradient and empirically validate the effectiveness on both computer vision and natural language processing tasks. Experimental results show that our attack is much stronger than previous approaches: the recovery is pixel-wise accurate for images and token-wise matching for texts. We want to raise people's awareness to rethink the gradient's safety. Finally, we discuss several possible strategies to prevent such deep leakage. The most effective defense method is gradient pruning.},
+  copyright = {arXiv.org perpetual, non-exclusive license},
+  keywords = {Cryptography and Security (cs.CR),FOS: Computer and information sciences,Machine Learning (cs.LG),Machine Learning (stat.ML)}
 }
 
 @techreport{zotero-item-1479,
@@ -243,91 +421,4 @@
   year = 2022,
   address = {Ottawa, ON},
   institution = {Gouvernement du Canada}
-}
-
-@inproceedings{zhuDeepLeakageGradients2019,
-  author    = {Zhu, Ligeng and Liu, Zhijian and Han, Song},
-  title     = {Deep Leakage from Gradients},
-  booktitle = {Advances in Neural Information Processing Systems},
-  volume    = {32},
-  year      = {2019}
-}
-
-@inproceedings{bagdasaryanDifferentialPrivacyHas2019,
-  author    = {Bagdasaryan, Eugene and Poursaeed, Omid and Shmatikov, Vitaly},
-  title     = {Differential Privacy Has Disparate Impact on Model Accuracy},
-  booktitle = {Advances in Neural Information Processing Systems},
-  volume    = {32},
-  year      = {2019}
-}
-
-@inproceedings{liFairResourceAllocation2020,
-  author    = {Li, Tian and Sanjabi, Maziar and Beirami, Ahmad and Smith, Virginia},
-  title     = {Fair Resource Allocation in Federated Learning},
-  booktitle = {Proceedings of the International Conference on Learning Representations (ICLR)},
-  year      = {2020}
-}
-
-@article{obermeyerDissectingRacialBias2019,
-  author  = {Obermeyer, Ziad and Powers, Brian and Vogeli, Christine and Mullainathan, Sendhil},
-  title   = {Dissecting Racial Bias in an Algorithm Used to Manage the Health of Populations},
-  journal = {Science},
-  volume  = {366},
-  number  = {6464},
-  pages   = {447--453},
-  year    = {2019}
-}
-
-@misc{R23,
-  author = {Québec},
-  title = {Loi sur les renseignements de santé et de services sociaux, RLRQ c. R-22.1},
-  year = {2023},
-  url = {https://www.legisquebec.gouv.qc.ca/fr/pdf/lc/R-22.1.pdf}
-}
-
-@article{R25,
-  author = {Nicolò Romandini and Alessio Mora and Carlo Mazzocca and Rebecca Montanari and Paolo Bellavista},
-  title = {Federated Unlearning: A Survey on Methods, Design Guidelines, and Evaluation Metrics},
-  journal = {IEEE Transactions on Neural Networks and Learning Systems},
-  year = {2025},
-  volume = {36},
-  number = {7},
-  pages = {11697--11717},
-  doi = {10.1109/TNNLS.2024.3478334}
-}
-
-@inproceedings{abadiDeepLearningDifferential2016,
-  author = {Martín Abadi and Andy Chu and Ian Goodfellow and H. Brendan McMahan and Ilya Mironov and Kunal Talwar and Li Zhang},
-  title = {Deep Learning with Differential Privacy},
-  booktitle = {Proceedings of the 2016 ACM SIGSAC Conference on Computer and Communications Security},
-  pages = {308--318},
-  year = {2016},
-  doi = {10.1145/2976749.2978318}
-}
-
-@inproceedings{melisExploitingUnintendedFeature2019,
-  author = {Luca Melis and Congzheng Song and Emiliano De Cristofaro and Vitaly Shmatikov},
-  title = {Exploiting Unintended Feature Leakage in Collaborative Learning},
-  booktitle = {IEEE Symposium on Security and Privacy},
-  year = {2019},
-  doi = {10.1109/SP.2019.00029}
-}
-
-@inproceedings{mironovRenyiDifferentialPrivacy2017,
-  author = {Ilya Mironov},
-  title = {R{\'e}nyi Differential Privacy},
-  booktitle = {IEEE 30th Computer Security Foundations Symposium},
-  year = {2017},
-  pages = {263--275},
-  doi = {10.1109/CSF.2017.11}
-}
-
-@inproceedings{tangFederatedDiabetesPrediction2024,
-  author = {Guojun Tang and Jason E. Black and Tyler S. Williamson and Steve H. Drew},
-  title = {Federated Diabetes Prediction in Canadian Adults Using Real-world Cross-Province Primary Care Data},
-  booktitle = {AMIA Annual Symposium Proceedings},
-  volume = {2024},
-  year = {2025},
-  pages = {1099--1108},
-  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC12099350/}
 }
