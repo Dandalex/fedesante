@@ -128,22 +128,15 @@
   file = {C:\Users\dandr\Zotero\storage\SW9Z5XRH\p-39.html}
 }
 
-@misc{mcmahanCommunicationEfficientLearningDeep2023,
-  title = {Communication-{{Efficient Learning}} of {{Deep Networks}} from {{Decentralized Data}}},
-  author = {McMahan, H. Brendan and Moore, Eider and Ramage, Daniel and Hampson, Seth and y Arcas, Blaise Ag{\"u}era},
-  year = 2023,
-  month = jan,
-  number = {arXiv:1602.05629},
-  eprint = {1602.05629},
-  primaryclass = {cs.LG},
-  publisher = {arXiv},
-  doi = {10.48550/arXiv.1602.05629},
-  url = {http://arxiv.org/abs/1602.05629},
-  urldate = {2026-11-27},
-  abstract = {Modern mobile devices have access to a wealth of data suitable for learning models, which in turn can greatly improve the user experience on the device. For example, language models can improve speech recognition and text entry, and image models can automatically select good photos. However, this rich data is often privacy sensitive, large in quantity, or both, which may preclude logging to the data center and training there using conventional approaches. We advocate an alternative that leaves the training data distributed on the mobile devices, and learns a shared model by aggregating locally-computed updates. We term this decentralized approach Federated Learning. We present a practical method for the federated learning of deep networks based on iterative model averaging, and conduct an extensive empirical evaluation, considering five different model architectures and four datasets. These experiments demonstrate the approach is robust to the unbalanced and non-IID data distributions that are a defining characteristic of this setting. Communication costs are the principal constraint, and we show a reduction in required communication rounds by 10-100x as compared to synchronized stochastic gradient descent.},
-  archiveprefix = {arXiv},
-  keywords = {Computer Science - Machine Learning},
-  file = {C:\Users\dandr\Zotero\storage\PWDYVM2C\McMahan et al. - 2023 - Communication-Efficient Learning of Deep Networks from Decentralized Data.pdf}
+@inproceedings{mcmahanCommunicationEfficientLearningDeep2023,
+  author = {Brendan McMahan and Eider Moore and Daniel Ramage and Seth Hampson and Blaise Agüera y Arcas},
+  title = {Communication-Efficient Learning of Deep Networks from Decentralized Data},
+  booktitle = {Proceedings of the 20th International Conference on Artificial Intelligence and Statistics},
+  series = {Proceedings of Machine Learning Research},
+  volume = {54},
+  pages = {1273--1282},
+  year = {2017},
+  url = {https://proceedings.mlr.press/v54/mcmahan17a.html}
 }
 
 @inproceedings{mitchellModelCardsModel2019,
@@ -283,4 +276,58 @@
   number  = {6464},
   pages   = {447--453},
   year    = {2019}
+}
+
+@misc{R23,
+  author = {Québec},
+  title = {Loi sur les renseignements de santé et de services sociaux, RLRQ c. R-22.1},
+  year = {2023},
+  url = {https://www.legisquebec.gouv.qc.ca/fr/pdf/lc/R-22.1.pdf}
+}
+
+@article{R25,
+  author = {Nicolò Romandini and Alessio Mora and Carlo Mazzocca and Rebecca Montanari and Paolo Bellavista},
+  title = {Federated Unlearning: A Survey on Methods, Design Guidelines, and Evaluation Metrics},
+  journal = {IEEE Transactions on Neural Networks and Learning Systems},
+  year = {2025},
+  volume = {36},
+  number = {7},
+  pages = {11697--11717},
+  doi = {10.1109/TNNLS.2024.3478334}
+}
+
+@inproceedings{abadiDeepLearningDifferential2016,
+  author = {Martín Abadi and Andy Chu and Ian Goodfellow and H. Brendan McMahan and Ilya Mironov and Kunal Talwar and Li Zhang},
+  title = {Deep Learning with Differential Privacy},
+  booktitle = {Proceedings of the 2016 ACM SIGSAC Conference on Computer and Communications Security},
+  pages = {308--318},
+  year = {2016},
+  doi = {10.1145/2976749.2978318}
+}
+
+@inproceedings{melisExploitingUnintendedFeature2019,
+  author = {Luca Melis and Congzheng Song and Emiliano De Cristofaro and Vitaly Shmatikov},
+  title = {Exploiting Unintended Feature Leakage in Collaborative Learning},
+  booktitle = {IEEE Symposium on Security and Privacy},
+  year = {2019},
+  doi = {10.1109/SP.2019.00029}
+}
+
+@inproceedings{mironovRenyiDifferentialPrivacy2017,
+  author = {Ilya Mironov},
+  title = {R{\'e}nyi Differential Privacy},
+  booktitle = {IEEE 30th Computer Security Foundations Symposium},
+  year = {2017},
+  pages = {263--275},
+  doi = {10.1109/CSF.2017.11}
+}
+
+@inproceedings{tangFederatedDiabetesPrediction2024,
+  author = {Guojun Tang and Jason E. Black and Tyler S. Williamson and Steve H. Drew},
+  title = {Federated Diabetes Prediction in Canadian Adults Using Real-world Cross-Province Primary Care Data},
+  booktitle = {AMIA Annual Symposium Proceedings},
+  volume = {2024},
+  year = {2025},
+  pages = {1099--1108},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC12099350/}
 }
