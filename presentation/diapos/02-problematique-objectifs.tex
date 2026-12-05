@@ -1,13 +1,70 @@
 % !TEX root = ../main.tex
 % ======================================================================
 % Bloc : Problématique et objectifs
-% Présentateur·trice : Hamidou Dia | Durée cible : 1 min
+% Présentateur·trice : Hamidou Dia | Durée cible : 1 min (~30 s par diapo)
 % (Total visé : 12 min ; respect du temps et participation = 10 pts.)
+% Contenu aligné sur rapport/sections/02-problematique-objectifs.tex.
 % ======================================================================
 \section{Problématique et objectifs}
 
-\begin{frame}{Problématique et objectifs}
-  % TODO : ce que FédéSanté visait à résoudre ; objectifs SMART ; mandat de l'analyse.
-  \arediger{Problématique et objectifs}
+% ----------------------------------------------------------------------
+% Diapo 1 – Le problème résolu, le problème créé (~30 s)
+% À dire : le cas du diabète est imposé par l'énoncé ; ce n'est qu'un
+% support, les mêmes questions se posent pour tout modèle clinique fédéré.
+% Écart de prévalence (ASPC) : 17,2 % dans les réserves contre 5,0 %,
+% données 2008-2010, non propres au Québec.
+% ----------------------------------------------------------------------
+\begin{frame}{Un problème résolu, trois tensions ouvertes}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.40\textwidth}
+      \begin{block}{Ce que \fedesante{} résout}
+        \small
+        \begin{itemize}
+          \item Cas imposé : prédire les complications du diabète
+          \item 12 établissements, dont 3 centres de Premières Nations
+          \item Aucun entrepôt central : seules des mises à jour bruitées circulent~\cite{mcmahanCommunicationEfficientLearningDeep2023,abadiDeepLearningDifferential2016}
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.56\textwidth}
+      \begin{block}{Ce que la solution laisse ouvert}
+        \small
+        \begin{enumerate}
+          \item \textbf{Individu ou groupe :} la confidentialité différentielle protège le patient, pas la communauté~\cite{melisExploitingUnintendedFeature2019}
+          \item \textbf{Moyenne ou équité :} la pondération par la taille favorise les grands hôpitaux, et le bruit pénalise davantage les petits groupes~\cite{mcmahanCommunicationEfficientLearningDeep2023,bagdasaryanDifferentialPrivacyHas2019}
+          \item \textbf{Bien public ou commercial :} à qui appartient le modèle ? (\pcap{})~\cite{zotero-item-1479}
+        \end{enumerate}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vfill
+  \centering
+  \alert{Quelles garanties techniques, contractuelles et de gouvernance ajouter pour que la promesse tienne, envers les patients comme envers les communautés ?}
 \end{frame}
 
+% ----------------------------------------------------------------------
+% Diapo 2 – Objectifs SMART (~30 s)
+% À dire : objectifs attribués par l'équipe (cas hypothétique) ; chacun
+% répond à une tension et a une cible chiffrée et une échéance.
+% Insister sur O2 : un bon résultat moyen peut cacher un mauvais résultat
+% pour les petits sites.
+% ----------------------------------------------------------------------
+\begin{frame}{Objectifs SMART attribués au projet}
+  \small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{@{}p{0.42\textwidth}p{0.34\textwidth}p{0.18\textwidth}@{}}
+    \toprule
+    \textbf{Objectif} & \textbf{Cible} & \textbf{Échéance} \\
+    \midrule
+    \raggedright O1 -- Bon pouvoir discriminant dans chaque site & \raggedright AUC $\geq 0{,}80$, site par site & 18~mois \\
+    \raggedright O2 -- Limiter l'écart entre sites & \raggedright Écart d'AUC $\leq 0{,}05$ & 18~mois \\
+    \raggedright O3 -- Protéger patients et sites autochtones & \raggedright $\varepsilon \leq 8$, $\delta = 10^{-5}$ ; test d'inférence & Chaque version \\
+    \raggedright O4 -- Encadrer la participation des communautés & \raggedright Entente \pcap{} signée ; CER approuvés & Avant le 1\textsuperscript{er} cycle \\
+    \raggedright O5 -- Documenter modèle et données & \raggedright Fiche de modèle et fiches de données & Avant diffusion \\
+    \bottomrule
+  \end{tabular}
+  \vfill
+  \centering
+  \footnotesize Grille SMART~\cite{zotero-item-1507}.
+  O1--O2 : équité ; O3 : vie privée ; O4--O5 : gouvernance et propriété.
+\end{frame}
