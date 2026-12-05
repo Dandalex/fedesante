@@ -1,32 +1,53 @@
 % !TEX root = ../main.tex
-% ======================================================================
-% Section 3 – Revue de littérature
-% Responsable : Gaston Raphaël Kapawa
-% Grille : pas de critère propre ; appuie « Cadrage & problématique » (6 pts)
-% et « Rédaction & normes » (6 pts : au moins 15 sources, dont au moins 5
-% articles scientifiques évalués par les pairs).
-% Longueur indicative : ~2 pages.
-% ======================================================================
-% TODO : faire l'état des connaissances qui fonde l'analyse critique des sections 5 à 8.
-% TODO : chaque source citée va dans shared/references.bib ET dans docs/sources-a-verifier.md.
-% TODO : privilégier les articles évalués par les pairs (au moins 5 dans le rapport).
-
+% Section 3 — Responsable : Gaston Raphaël Kapawa.
 \subsection{Apprentissage fédéré en santé}
 \label{sec:revue-fl-sante}
-% TODO : origines de l'apprentissage fédéré (\ac{FedAvg}) et applications multicentriques en santé.
-\arediger{apprentissage fédéré en santé}
+
+Dans FedAvg, les participants entraînent localement une version du modèle et un serveur agrège leurs mises à jour, généralement selon le nombre d'exemples utilisés par chacun~\cite{mcmahanCommunicationEfficientLearningDeep2023}.
+La méthode réduit le besoin de centraliser les dossiers, ce qui facilite certaines collaborations entre établissements, mais laisse subsister les écarts de codage, de recrutement et de pratiques cliniques~\cite{riekeFutureDigitalHealth2020,kairouzAdvancesOpenProblems2021}.
+Une bonne performance globale peut ainsi refléter surtout les sites les plus représentés.
+La comparaison entre sites et l'évaluation par sous-groupe répondent à deux questions différentes, car la taille d'un établissement ne renseigne pas à elle seule sur la représentation de chaque population~\cite{liFairResourceAllocation2020,mitchellModelCardsModel2019}.
+
+Tang et ses collègues ont étudié la prédiction du diabète chez l'adulte à partir de dossiers canadiens de soins primaires et ont comparé des approches fédérées et centralisées~\cite{tangFederatedDiabetesPrediction2024}.
+Cette étude documente la faisabilité d'une collaboration canadienne pour cette tâche.
+Pour prédire des complications chez des personnes déjà diabétiques, \fedesante{} devrait définir les événements cliniques, la population admissible et l'horizon de prédiction, puis évaluer la discrimination et la calibration sur des données distinctes de celles de l'entraînement.
+Les résultats de Tang et ses collègues ne suffisent donc pas à justifier une cible de performance pour les complications.
 
 \subsection{Attaques sur les mises à jour et confidentialité différentielle}
 \label{sec:revue-attaques-dp}
-% TODO : inférence d'appartenance, inversion de modèle, fuites par les gradients ; apport et limites de la \ac{DP}.
-\arediger{attaques et confidentialité différentielle}
+
+Les mises à jour et les sorties du modèle véhiculent de l'information apprise.
+L'inférence d'appartenance cherche à déterminer si un dossier a servi à l'entraînement à partir des informations observables du modèle~\cite{shokriMembershipInferenceAttacks2017}.
+Dans un autre scénario, Zhu et ses collègues ont reconstruit certains exemples à partir de gradients observables~\cite{zhuDeepLeakageGradients2019}.
+Melis et ses collègues montrent que des mises à jour peuvent également révéler une propriété du jeu d'entraînement d'un participant, même lorsque cette propriété est étrangère à la tâche principale~\cite{melisExploitingUnintendedFeature2019}.
+Ces études établissent des risques sous des hypothèses distinctes d'accès et de visibilité.
+Leur portée pour \fedesante{} dépendrait notamment de ce que voient le serveur, les autres sites et les utilisateurs externes.
+
+La confidentialité différentielle borne la variation des probabilités de sortie lorsque deux jeux d'entraînement diffèrent selon une unité explicitement définie~\cite{dworkAlgorithmicFoundationsDifferential2014}.
+Une garantie au niveau du patient doit tenir compte de l'ensemble de ses contributions.
+L'écrêtage et le bruit doivent être calibrés pour cette unité, et le budget $(\varepsilon,\delta)$ doit couvrir la composition des tours et des sorties accessibles selon le modèle de menace~\cite{abadiDeepLearningDifferential2016,mironovRenyiDifferentialPrivacy2017}.
+Cette garantie individuelle laisse possible l'inférence de propriétés collectives.
+Par ailleurs, Bagdasaryan et ses collègues observent que l'entraînement privé peut affecter davantage la précision de groupes sous-représentés dans les tâches étudiées~\cite{bagdasaryanDifferentialPrivacyHas2019}.
+Ce constat justifie une évaluation conjointe de la confidentialité, de l'utilité et de l'équité dans le protocole envisagé.
 
 \subsection{Gouvernance des données et souveraineté autochtone}
 \label{sec:revue-gouvernance}
-% TODO : principes \pcap{}, \eptc{} (chapitre 9), \loivingtcinq{} ; travaux sur la gouvernance des modèles (et non seulement des données).
-\arediger{gouvernance et souveraineté des données}
+
+La revue de portée d'Eden et ses collègues situe les règles de responsabilité, d'accès et de coordination parmi les conditions de gouvernance d'une collaboration fédérée en santé~\cite{edenScopingReviewGovernance2025}.
+Boscarino et ses collègues examinent le potentiel de l'apprentissage fédéré pour la souveraineté des données génomiques autochtones~\cite{boscarinoFederatedLearningIndigenous2022}.
+Le cas génomique éclaire la valeur de la garde locale, tandis que les principes \pcap{} précisent que la propriété, le contrôle, l'accès et la possession s'exercent selon les protocoles de chaque Première Nation~\cite{zotero-item-1479}.
+Le chapitre~9 de l'\eptc{} fournit un cadre pour la participation communautaire et les ententes de recherche, dont la portée doit être adaptée au projet et aux communautés concernées~\cite[art.~9.1 et 9.11]{zotero-item-1482}.
+Au Québec, la Loi~25 est une loi modificative. Le régime applicable doit être déterminé selon les acteurs et les flux, en tenant compte notamment de la loi sectorielle sur les renseignements de santé et de services sociaux~\cite{zotero-item-1481,R23}.
+
+Le consortium devrait préciser par entente qui décide des usages secondaires, qui accède au modèle ou à ses poids, et comment les bénéfices et les responsabilités sont répartis.
+Le retrait soulève aussi la question du sort des copies déjà diffusées.
+La synthèse de Romandini et ses collègues présente le réentraînement et les méthodes de désapprentissage ainsi que les difficultés liées à la mesure de l'effacement~\cite{R25}.
+Elle invite à prévoir des critères de vérification et des mesures sur les versions en circulation dès la conception des règles de retrait.
 
 \subsection{Synthèse et lacunes}
 \label{sec:revue-synthese}
-% TODO : ce que la littérature ne règle pas, et qui justifie l'analyse des sections suivantes.
-\arediger{synthèse et lacunes}
+
+Les publications convergent sur la possibilité de conserver les dossiers sur place tout en entraînant un modèle commun.
+Les preuves portent toutefois sur des tâches, des mécanismes de divulgation et des modes de collaboration différents.
+Le corpus ne démontre ni la validité clinique du modèle de complications envisagé, ni l'efficacité d'un budget de confidentialité précis pour les douze sites, ni l'acceptabilité d'une règle uniforme de retrait.
+La méthodologie doit donc expliciter les hypothèses d'évaluation et de protection. Les analyses suivantes examinent les conditions de consentement, de propriété, d'accès et de partage des bénéfices nécessaires à leur application.

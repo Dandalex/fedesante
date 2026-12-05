@@ -6,8 +6,48 @@
 % ======================================================================
 \section{Méthodologie}
 
-\begin{frame}{Architecture fédérée et confidentialité différentielle}
-  % TODO : FedAvg pondéré par la taille des sites ; paramètres ε, δ, écrêtage, bruit.
-  \arediger{Architecture fédérée et confidentialité différentielle}
-\end{frame}
+\begin{frame}{Apprentissage fédéré : 12 établissements, aucun dossier partagé}
+\small
 
+\begin{columns}[T]
+\begin{column}{0.325\textwidth}
+\begin{block}{1. Architecture fédérée}
+\footnotesize
+\begin{itemize}\setlength\itemsep{2pt}
+  \item 12 établissements et un \textbf{serveur coordinateur} qui ne voit jamais les dossiers
+  \item l’entraînement du modèle est effectué localement dans les hôpitaux à partir d’une initialisation commune
+	\item les paramètres du modèle qui en résultent sont ensuite partagés (au lieu des données) et agrégés, pour définir un modèle global 
+	\item le modèle global est retransmis aux hôpitaux pour initier une nouvelle étape d’entraînement local.
+\end{itemize}
+\end{block}
+\end{column}
+\begin{column}{0.325\textwidth}
+\begin{block}{2. Agrégation : FedAvg pondéré}
+\footnotesize
+\begin{itemize}\setlength\itemsep{2pt}
+  \item Moyenne des modèles pondérée par la taille des sites :\\[2pt]
+        \hspace*{0.6em}$\displaystyle w_{t+1}=\sum_k \frac{n_k}{n}\,w_k$
+  \item Exemple : 3 grands centres $\approx 50\,\%$ du modèle, 4 petits $\approx 8\,\%$
+  \item \textbf{Limite (ÉDI) :} petits sites et populations minoritaires sous-représentés
+\end{itemize}
+\end{block}
+\end{column}
+\begin{column}{0.325\textwidth}
+\begin{block}{3. Confidentialité différentielle}
+\footnotesize
+\begin{itemize}\setlength\itemsep{2pt}
+  \item \textbf{Écrêtage} (seuil 1,0) puis \textbf{bruit gaussien}, dans chaque site avant l'envoi
+  \item \textbf{Budget} $\varepsilon=3$, $\delta=10^{-5}$ : protection modérée
+  \item Compromis : plus de protection, moins de précision
+  \item Compléments : pseudonymisation, minimisation, agrégation sécurisée
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+
+\vspace{4pt}
+\begin{center}
+\footnotesize\colorbox{gray!12}{\parbox{0.96\textwidth}{\centering
+\textbf{Cadres :} EPTC~2 (2022) $\cdot$ Loi~25 du Québec et règlement sur l'anonymisation (statut à vérifier)}}
+\end{center}
+\end{frame}
