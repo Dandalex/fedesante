@@ -4,9 +4,9 @@
 % Responsable : Charlin Jordan Moukam Djongoue
 % Grille : « Livrable spécifique » – 10 pts (section prioritaire).
 % Longueur : 2 à 3 pages (vérifier en compilant entente-autonome.tex).
-% TODO : emplacement à décider (section 8 ou annexe C) : voir le TODO dans rapport/main.tex.
-%
-% Ce fichier est inclus DANS LE RAPPORT (main.tex) et DANS entente-autonome.tex :
+
+% Ce fichier est inclus DANS LE RAPPORT (section 8 sans signatures, annexe C
+% complète) et DANS entente-autonome.tex :
 % n'y écrire que le texte de l'entente. Le titre de section et le paragraphe
 % de présentation propres au rapport sont dans main.tex.
 %
@@ -45,7 +45,7 @@ renseignements de santé et de services sociaux \cite{gouvernementducanadaEPTC20
 
 \articleentente{Application des principes \texorpdfstring{\pcap}{PCAP}}
 \label{art-application-des-principes-pcap}
-% TODO : définir au minimum : données locales, mise à jour du modèle, modèle global, \acs{DP}, désapprentissage, publication, bénéfices.
+
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{0.16\columnwidth}
   >{\raggedright\arraybackslash}p{0.80\columnwidth}@{}}
@@ -154,9 +154,10 @@ un accès préférentiel à un outil issu du projet \cite{gouvernementducanadaEP
 
 
 
+\ifententesignatures
 \articleentente{Signatures}
 \label{art-signatures}
-% TODO : vérifier les titres des signataires.
+
 \vspace{0.5em}
 \noindent
 \begin{tabularx}{\linewidth}{@{}XX@{}}
@@ -165,3 +166,4 @@ Pour le consortium \fedesante{} & Pour la communauté participante \\[2.5em]
 Nom, titre : [\ldots] & Nom, titre : [\ldots] \\
 Date : [\ldots] & Date : [\ldots] \\
 \end{tabularx}\par
+\fi

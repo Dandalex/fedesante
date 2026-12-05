@@ -15,11 +15,11 @@
 \usepackage{mathptmx}
 \renewcommand{\ttdefault}{lmtt}           % police à chasse fixe vectorielle
 \usepackage[font=footnotesize]{caption}   % \footnotesize = 10 pt en 12 pt
-% Marges : 2,5 cm de chaque côté.
-\usepackage[margin=2.5cm]{geometry}
-% Interligne 1,5 pour le corps ; simple pour la bibliographie et les notes.
+% Marges : 2,5 cm de chaque côté, sauf le haut réduit à 2 cm (gain de place).
+\usepackage[margin=2.5cm,top=2cm]{geometry}
+% Interligne 1,15 pour le corps ; simple pour la bibliographie et les notes.
 \usepackage{setspace}
-\onehalfspacing
+\setstretch{1.05}
 
 % ---------- Paquets ----------
 % Caractères grecs (ε, δ) : en mode mathématique, $\varepsilon$, $\delta$.
@@ -32,6 +32,22 @@
 \usepackage{placeins} % \FloatBarrier : empêche un flottant de passer à la section suivante
 \usepackage[table]{xcolor}
 \usepackage{enumitem}
+\setlist{nosep}
+% Titres : moins d'espace avant/après (défaut 3.25ex avant, 1.5ex après)
+\makeatletter
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-1.5ex \@plus -.5ex \@minus -.2ex}%
+  {1ex \@plus .2ex}%
+  {\normalfont\large\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+  {-1.25ex \@plus -.5ex \@minus -.2ex}%
+  {0.75ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+  {1ex \@plus .5ex \@minus .2ex}%
+  {-1em}%
+  {\normalfont\normalsize\bfseries}}
+\makeatother
 \usepackage[titletoc,title]{appendix}   % « Annexe A », « Annexe B »
 \usepackage{refcount}                   % contrôle de la longueur (main.tex)
 
@@ -57,3 +73,7 @@
   \refstepcounter{articleentente}%
   \subsection*{Article~\thearticleentente{} -- #1}%
   \addcontentsline{toc}{subsection}{Article~\thearticleentente{} -- #1}}
+% Article « Signatures » : affiché par défaut (entente autonome, annexe C),
+% masqué dans la section 8 du rapport (\ententesignaturesfalse dans main.tex).
+\newif\ifententesignatures
+\ententesignaturestrue
