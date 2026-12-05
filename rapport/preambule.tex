@@ -73,3 +73,7 @@
   \refstepcounter{articleentente}%
   \subsection*{Article~\thearticleentente{} -- #1}%
   \addcontentsline{toc}{subsection}{Article~\thearticleentente{} -- #1}}
+% Article « Signatures » : affiché par défaut (entente autonome, annexe C),
+% masqué dans la section 8 du rapport (\ententesignaturesfalse dans main.tex).
+\newif\ifententesignatures
+\ententesignaturestrue
