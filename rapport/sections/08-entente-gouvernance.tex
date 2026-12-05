@@ -18,48 +18,141 @@
 
 \articleentente{Parties}
 \label{art-parties}
-% TODO : identifier le consortium \fedesante{} (représentant) et la communauté participante (instance de gouvernance, centre de santé).
-\arediger{parties}
+La présente entente est conclue entre le consortium \fedesante{},
+représenté par son établissement coordonnateur, et [nom de la communauté participante],
+représentée par l'instance qu'elle désigne. Le centre de
+santé met en \oe{}uvre localement les décisions de cette instance.
 
 \articleentente{Objet}
 \label{art-objet}
-% TODO : objet de l'entente (participation à l'entraînement fédéré, portée, exclusions).
-\arediger{objet}
+L'entente autorise le centre à participer à l'entraînement et à
+l'évaluation d'un modèle de prédiction des complications du diabète. Les
+dossiers de santé demeurent au centre. Les transmissions se limitent aux
+mises à jour traitées selon le mécanisme de confidentialité
+différentielle approuvé et aux indicateurs d'évaluation expressément
+autorisés. L'entente couvre également les versions globales entraînées
+avec la contribution du centre, les résultats propres à la communauté et
+les publications qui en découlent.
+Les parties appliquent à chacun de ces éléments les principes de \acf{PCAP} des Premières Nations, selon les modalités de l'article~\ref{art-application-des-principes-pcap}.
 
-\articleentente{Définitions}
-\label{art-definitions}
+Les parties signent avant tout recrutement ou accès aux dossiers pour le
+projet. Le protocole précise les modalités de consentement et de retrait
+individuels soumises au comité d'éthique de la recherche. Les parties
+documentent le régime applicable à chaque organisme, notamment les lois
+modifiées par la \loivingtcinq{} et, pour les organismes visés, la Loi sur les
+renseignements de santé et de services sociaux \cite{gouvernementducanadaEPTC2022Chapitre2023,zotero-item-1481,irosoftLoiRenseignementsSante}.
+
+
+\articleentente{Application des principes \texorpdfstring{\pcap}{PCAP}}
+\label{art-application-des-principes-pcap}
 % TODO : définir au minimum : données locales, mise à jour du modèle, modèle global, \acs{DP}, désapprentissage, publication, bénéfices.
-\arediger{définitions}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{0.16\columnwidth}
+  >{\raggedright\arraybackslash}p{0.80\columnwidth}@{}}
+\toprule
+Principe & Engagement du consortium \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Propriété & Le consortium reconnaît le lien de propriété collective de
+la communauté sur les informations qui la concernent. L'autorisation
+d'utiliser les contributions du site est limitée au projet.
+L'exploitation du modèle global est soumise aux articles \ref{art-decisions-conjointes-et-suivi} à~\ref{art-benefices}. \\
+Contrôle & L'instance désignée approuve par écrit toute nouvelle
+finalité, modification du mécanisme de confidentialité différentielle ou
+ouverture de l'accès à un tiers. Elle peut suspendre les transmissions
+du site pendant l'examen d'un risque. \\
+Accès & La communauté reçoit ses résultats locaux, la documentation des
+versions auxquelles le centre a contribué et l'historique de leurs
+accès. Elle peut demander une vérification ciblée du registre dans le
+respect des droits des autres sites. \\
+Possession & Le centre garde les dossiers et les journaux locaux. Le
+consortium conserve les versions globales sous accès restreint et tient
+le registre des rondes, des versions dérivées et des destinataires.
+Toute exception de conservation des mises à jour du site est approuvée,
+documentée et limitée dans le temps. \\
+\end{longtable}
 
-\articleentente{Droits PCAP de la communauté}
-\label{art-droits-pcap}
-% TODO : traduire chacun des quatre principes (propriété, contrôle, accès, possession) en droits concrets et vérifiables.
-\arediger{droits PCAP}
+L'instance communautaire valide l'application de ces engagements selon
+ses propres règles et priorités \cite{gouvernementducanadaEPTC2022Chapitre2023,zotero-item-1479}.
 
-\articleentente{Conditions de retrait et désapprentissage}
+\articleentente{Décisions conjointes et
+suivi}
+\label{art-decisions-conjointes-et-suivi}
+Chaque partie désigne une personne responsable. Tous les trimestres,
+elles examinent les accès, les incidents, le budget de confidentialité
+différentielle et la performance locale lorsque les effectifs permettent
+de communiquer les résultats sans compromettre la confidentialité. La
+communauté participe à l'interprétation des écarts et aux décisions sur
+les corrections.
+
+Le consortium avise la communauté dans les 48~heures suivant la
+détection d'un incident pouvant toucher son site ou ses contributions.
+Il indique les versions concernées, les mesures immédiates et la date du
+prochain suivi. Les obligations légales de notification s'appliquent en
+parallèle.
+
+\articleentente{Retrait de la communauté}
 \label{art-retrait}
-% TODO : préavis, effets du retrait, engagement de désapprentissage (ou de réentraînement sans la contribution), délais, preuve fournie.
-\arediger{retrait et désapprentissage}
+La communauté peut se retirer par avis écrit. Dès réception, le
+consortium désactive le site pour les prochaines rondes, suspend toute
+nouvelle diffusion ou licence des versions concernées et informe les
+tiers autorisés. Dans les 30~jours, il transmet un inventaire des
+versions, copies et accès ainsi qu'un plan de retrait. Il supprime les
+mises à jour du site encore conservées, sous réserve des obligations de
+conservation, et documente les exceptions.
+
+Si la communauté demande que sa contribution soit retirée du modèle
+global, le consortium privilégie un réentraînement à partir d'un état
+vérifié antérieur à la première contribution du site ou d'une nouvelle
+initialisation. Il vérifie que la version de remplacement ne réutilise
+aucun artefact dérivé des contributions retirées. Une méthode de
+désapprentissage peut être proposée si les parties conviennent de
+critères de validation. La version de remplacement est documentée et
+évaluée avant toute remise en circulation.
+
+Si le remplacement est irréalisable, le consortium retire les versions
+concernées de ses usages autorisés. Il les archive sous accès restreint
+lorsqu'une obligation le requiert. Les tiers contractuellement liés
+doivent cesser leur utilisation et confirmer la suppression des copies
+visées. Le bilan distingue les suppressions vérifiées des copies déjà
+diffusées dont le rappel ne peut être confirmé.
 
 \articleentente{Approbation des publications}
 \label{art-publications}
-% TODO : processus d'approbation préalable des publications et présentations par la communauté ; délais ; droit de refus.
-\arediger{approbation des publications}
+Le consortium transmet à la communauté, au moins 30~jours ouvrables
+avant soumission ou diffusion, tout support qui la nomme, permet de la
+reconnaître ou présente ses résultats propres. Il fournit les résultats,
+leur interprétation et les mesures de protection des petits effectifs.
+La diffusion de ces éléments requiert son approbation écrite.
+
+La communauté peut demander de regrouper des catégories, de corriger une
+interprétation ou d'ajouter du contexte. En cas de désaccord, les
+parties conviennent d'une formulation ou retirent les éléments
+identifiants contestés, tout en préservant l'intégrité des résultats, y
+compris les constats défavorables. Un résumé en langage clair est remis
+à la communauté avant la diffusion publique des résultats qui la
+concernent \cite{gouvernementducanadaEPTC2022Chapitre2023}.
 
 \articleentente{Partage des bénéfices}
 \label{art-benefices}
-% TODO : bénéfices (accès au modèle, retombées financières, renforcement des capacités, reconnaissance).
-\arediger{partage des bénéfices}
+Le consortium finance le temps que les représentants communautaires
+consacrent à la gouvernance et à la révision des résultats. Il fournit
+au centre une formation adaptée, un rapport de performance locale
+interprété avec l'équipe de santé et un accès aux résultats de recherche
+autorisés. Au démarrage, les parties fixent le budget, les responsables
+et l'échéancier.
 
-\articleentente{Durée}
-\label{art-duree}
-% TODO : durée, renouvellement, sort du modèle et des documents à l'échéance.
-\arediger{durée}
+Toute licence commerciale d'une version entraînée avec la contribution
+du centre exige un avenant approuvé par la communauté avant la signature
+de la licence. Cet avenant fixe les bénéfices à partager, leur mode de
+calcul, le calendrier des versements et le droit de vérifier les revenus
+déclarés. Les parties conviennent des formes de bénéfices selon les
+priorités communautaires, comme un versement à un fonds communautaire ou
+un accès préférentiel à un outil issu du projet \cite{gouvernementducanadaEPTC2022Chapitre2023}.
 
-\articleentente{Résolution des différends}
-\label{art-differends}
-% TODO : étapes (discussion, médiation, instance désignée) ; respect des modes de gouvernance de la communauté.
-\arediger{résolution des différends}
+
 
 \articleentente{Signatures}
 \label{art-signatures}
