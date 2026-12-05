@@ -12,7 +12,7 @@
 
 Plusieurs établissements de santé entraînent ensemble un même modèle d'analyse sans jamais se transmettre les dossiers des patients. Seuls des résultats d'apprentissage protégés circulent.
 
-Les données ne quittent jamais l'établissement: seuls des apprentissages protégés quittent les établissements.
+C'est le sens de la promesse \enquote{les données ne quittent jamais l'établissement} : elle vaut pour les dossiers eux-mêmes, mais les mises à jour qui circulent en sont dérivées et peuvent en révéler une partie (\cref{sec:promesse}).
 \begin{itemize}
 	\item 12 établissements (hôpitaux universitaires, cliniques régionales et 3 centres de santé de Premières Nations) participent, dont au moins un au Québec.
 	\item Un serveur coordinateur orchestre le travail, mais ne voit jamais les dossiers des patients.
@@ -89,7 +89,7 @@ on ne peut donc pas deviner si une personne précise a participé aux données. 
 
 \textbf{Limites:}
 \begin{itemize}
-	\item $\varepsilon$= 3 est une protection modérée, non absolue. Il n'existe pas de seuil universel \enquote{sûr} : le choix doit être justifié.
+	\item Le budget visé, $\varepsilon = 3$ ($\delta = 10^{-5}$), reste sous le plafond $\varepsilon \leq 8$ de l'objectif O3 (\cref{tab:objectifs-smart}) : c'est une protection modérée, non absolue. Il n'existe pas de seuil universel \enquote{sûr} : le choix doit être justifié.
 	\item La garantie porte en général sur un enregistrement. Un patient présent dans plusieurs dossiers est moins bien protégé, sauf si la protection est définie au niveau du patient.
 	\item La \ac{DP} ne remplace ni le consentement, ni la gouvernance, ni les exigences de l'\eptc{}~\cite{gouvernementducanadaEPTC2022Chapitre2023} et de la \loivingtcinq{}~\cite{R23}. Elle ne rend pas non plus automatiquement les données \enquote{anonymes} au sens du règlement québécois, ce qui est à démontrer.
 	\item Une protection plus forte peut masquer des écarts de performance entre sous-groupes: il faut les mesurer explicitement (ÉDI).

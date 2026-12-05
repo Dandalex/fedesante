@@ -75,11 +75,10 @@ Le retrait du consentement d'un patient, distinct du retrait d'un site, est trai
 
 Les communautés des Premières Nations peuvent, elles, demander le retrait de leur contribution, conformément au principe de propriété (\cref{sec:pcap-parametres}).
 Pour rendre ce retrait possible, une image du modèle global est conservée chaque année.
-Lorsqu'une communauté se retire, le modèle est ramené à la dernière image antérieure à son arrivée, puis réentraîné avec les seuls sites restants.
-Si cette image date de plus de 10~ans, le modèle est ramené à l'image d'il y a 10~ans.
-Les auteurs proposent qu'au-delà de ce délai, les contributions plus anciennes de la communauté aient été suffisamment diluées par les cycles d'entraînement subséquents pour ne plus constituer une part significative du modèle : le désapprentissage est alors partiel, mais jugé suffisant.
-Dans les deux cas, la contribution de la communauté ne compte plus de façon significative dans le modèle.
-Cette procédure, y compris la limite de 10~ans, est soumise à l'accord de la communauté, qui garde ainsi le contrôle de son retrait.
+Lorsqu'une communauté se retire, le modèle est ramené à la dernière image antérieure à sa première contribution, ou à une nouvelle initialisation, puis réentraîné avec les seuls sites restants.
+On vérifie ensuite que la version de remplacement ne réutilise aucun artefact dérivé des contributions retirées.
+Une méthode de désapprentissage, moins coûteuse, n'est acceptable que si la communauté en approuve les critères de validation, car l'effacement reste difficile à mesurer~\cite{R25}.
+Si aucune de ces voies n'est réalisable, les versions concernées sont retirées des usages autorisés (\cref{sec:entente}).
 
 \subsubsection{Protocole d'agrégation : code ouvert}
 \label{sec:code-ouvert}

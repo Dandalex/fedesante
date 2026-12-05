@@ -23,12 +23,11 @@
   langid = {french}
 }
 
-@misc{bagdasaryanDifferentialPrivacyHas2019,
+@inproceedings{bagdasaryanDifferentialPrivacyHas2019,
   title = {Differential {{Privacy Has Disparate Impact}} on {{Model Accuracy}}},
   author = {Bagdasaryan, Eugene and Shmatikov, Vitaly},
   year = 2019,
   month = oct,
-  number = {arXiv:1905.12101},
   eprint = {1905.12101},
   primaryclass = {cs.LG},
   publisher = {arXiv},
@@ -70,7 +69,8 @@
   url = {https://www.emerald.com/fttcs/article/9/3-4/211/1332491/The-Algorithmic-Foundations-of-Differential},
   urldate = {2026-11-27},
   abstract = {The problem of privacy-preserving data analysis has a long history spanning multiple disciplines. As electronic data about individuals becomes increasingly detailed, and as technology enables ever more powerful collection and curation of these data, the need increases for a robust, meaningful, and mathematically rigorous definition of privacy, together with a computationally rich class of algorithms that satisfy this definition. Differential Privacy is such a definition.             After motivating and discussing the meaning of differential privacy, the preponderance of this monograph is devoted to fundamental techniques for achieving differential privacy, and application of these techniques in creative combinations, using the query-release problem as an ongoing example. A key point is that, by rethinking the computational goal, one can often obtain far better results than would be achieved by methodically replacing each step of a non-private computation with a differentially private implementation. Despite some astonishingly powerful computational results, there are still fundamental limitations --- not just on what can be achieved with differential privacy but on what can be achieved with any method that protects against a complete breakdown in privacy. Virtually all the algorithms discussed herein maintain differential privacy against adversaries of arbitrary computational power. Certain algorithms are computationally intensive, others are efficient. Computational complexity for the adversary and the algorithm are both discussed.             We then turn from fundamentals to applications other than queryrelease, discussing differentially private methods for mechanism design and machine learning. The vast majority of the literature on differentially private algorithms considers a single, static, database that is subject to many analyses. Differential privacy in other models, including distributed databases and computations on data streams is discussed.             Finally, we note that this work is meant as a thorough introduction to the problems and techniques of differential privacy, but is not intended to be an exhaustive survey --- there is by now a vast amount of work in differential privacy, and we can cover only a small portion of it.},
-  langid = {english}
+  langid = {english},
+  keywords = {Peer reviewed}
 }
 
 @article{edenScopingReviewGovernance2025,
@@ -111,6 +111,7 @@
   urldate = {2026-11-28},
   abstract = {Documentation to facilitate communication between dataset creators and consumers.},
   langid = {english},
+  keywords = {Peer reviewed},
   file = {C:\Users\dandr\Zotero\storage\BBUYYQ3F\Gebru et al. - 2021 - Datasheets for datasets.pdf}
 }
 
@@ -135,7 +136,7 @@
 
 @misc{irosoftLoiRenseignementsSante,
   title = {{Loi sur les renseignements de sant\'e et de services sociaux}},
-  author = {{Qu\'ebec}},
+  author = {{Gouvernement du Qu\'ebec}},
   url = {https://www.legisquebec.gouv.qc.ca/fr/document/lc/R-22.1},
   urldate = {2026-12-05},
   langid = {fre},
@@ -156,15 +157,15 @@
   url = {https://www.emerald.com/ftmal/article/14/1-2/1/1332154/Advances-and-Open-Problems-in-Federated-Learning},
   urldate = {2026-11-27},
   abstract = {Federated learning (FL) is a machine learning setting where many clients (e.g., mobile devices or whole organizations) collaboratively train a model under the orchestration of a central server (e.g., service provider), while keeping the training data decentralized. FL embodies the principles of focused data collection and minimization, and can mitigate many of the systemic privacy risks and costs resulting from traditional, centralized machine learning and data science approaches. Motivated by the explosive growth in FL research, this monograph discusses recent advances and presents an extensive collection of open problems and challenges.},
-  langid = {english}
+  langid = {english},
+  keywords = {Peer reviewed}
 }
 
-@misc{liFairResourceAllocation2020,
+@inproceedings{liFairResourceAllocation2020,
   title = {Fair {{Resource Allocation}} in {{Federated Learning}}},
   author = {Li, Tian and Sanjabi, Maziar and Beirami, Ahmad and Smith, Virginia},
   year = 2020,
   month = feb,
-  number = {arXiv:1905.10497},
   eprint = {1905.10497},
   primaryclass = {cs.LG},
   publisher = {arXiv},
@@ -188,8 +189,8 @@
 @misc{mcmahanCommunicationEfficientLearningDeep2023,
   title = {Communication-{{Efficient Learning}} of {{Deep Networks}} from {{Decentralized Data}}},
   author = {McMahan, H. Brendan and Moore, Eider and Ramage, Daniel and Hampson, Seth and y Arcas, Blaise Ag{\"u}era},
-  year = 2023,
-  month = jan,
+  year = 2016,
+  month = feb,
   number = {arXiv:1602.05629},
   eprint = {1602.05629},
   primaryclass = {cs.LG},
@@ -200,7 +201,7 @@
   abstract = {Modern mobile devices have access to a wealth of data suitable for learning models, which in turn can greatly improve the user experience on the device. For example, language models can improve speech recognition and text entry, and image models can automatically select good photos. However, this rich data is often privacy sensitive, large in quantity, or both, which may preclude logging to the data center and training there using conventional approaches. We advocate an alternative that leaves the training data distributed on the mobile devices, and learns a shared model by aggregating locally-computed updates. We term this decentralized approach Federated Learning. We present a practical method for the federated learning of deep networks based on iterative model averaging, and conduct an extensive empirical evaluation, considering five different model architectures and four datasets. These experiments demonstrate the approach is robust to the unbalanced and non-IID data distributions that are a defining characteristic of this setting. Communication costs are the principal constraint, and we show a reduction in required communication rounds by 10-100x as compared to synchronized stochastic gradient descent.},
   archiveprefix = {arXiv},
   keywords = {Computer Science - Machine Learning},
-  file = {C:\Users\dandr\Zotero\storage\PWDYVM2C\McMahan et al. - 2023 - Communication-Efficient Learning of Deep Networks from Decentralized Data.pdf}
+  file = {C:\Users\dandr\Zotero\storage\PWDYVM2C\McMahan et al. - 2016 - Communication-Efficient Learning of Deep Networks from Decentralized Data.pdf}
 }
 
 @inproceedings{melisExploitingUnintendedFeature2019,
@@ -267,6 +268,7 @@
   urldate = {2026-12-04},
   abstract = {Racial bias in health algorithms                            The U.S. health care system uses commercial algorithms to guide health decisions. Obermeyer               et al.               find evidence of racial bias in one widely used algorithm, such that Black patients assigned the same level of risk by the algorithm are sicker than White patients (see the Perspective by Benjamin). The authors estimated that this racial bias reduces the number of Black patients identified for extra care by more than half. Bias occurs because the algorithm uses health costs as a proxy for health needs. Less money is spent on Black patients who have the same level of need, and the algorithm thus falsely concludes that Black patients are healthier than equally sick White patients. Reformulating the algorithm so that it no longer uses costs as a proxy for needs eliminates the racial bias in predicting who needs extra care.                                         Science               , this issue p.               447               ; see also p.               421                        ,              A health algorithm that uses health costs as a proxy for health needs leads to racial bias against Black patients.           ,              Health systems rely on commercial prediction algorithms to identify and help patients with complex health needs. We show that a widely used algorithm, typical of this industry-wide approach and affecting millions of patients, exhibits significant racial bias: At a given risk score, Black patients are considerably sicker than White patients, as evidenced by signs of uncontrolled illnesses. Remedying this disparity would increase the percentage of Black patients receiving additional help from 17.7 to 46.5\%. The bias arises because the algorithm predicts health care costs rather than illness, but unequal access to care means that we spend less money caring for Black patients than for White patients. Thus, despite health care cost appearing to be an effective proxy for health by some measures of predictive accuracy, large racial biases arise. We suggest that the choice of convenient, seemingly effective proxies for ground truth can be an important source of algorithmic bias in many contexts.},
   langid = {english},
+  keywords = {Peer reviewed},
   file = {C:\Users\dandr\Zotero\storage\GZCSZ9IW\Obermeyer et al. - 2019 - Dissecting racial bias in an algorithm used to manage the health of populations.pdf}
 }
 
@@ -289,7 +291,7 @@
 
 @misc{R23,
   title = {{Loi sur la protection des renseignements personnels dans le secteur priv\'e}},
-  author = {{Qu\'ebec}},
+  author = {{Gouvernement du Qu\'ebec}},
   url = {https://www.legisquebec.gouv.qc.ca/fr/document/lc/p-39.1},
   urldate = {2026-11-28},
   langid = {fre},
@@ -377,7 +379,8 @@
   doi = {10.1038/s41591-018-0300-7},
   url = {https://www.nature.com/articles/s41591-018-0300-7},
   urldate = {2026-11-27},
-  langid = {english}
+  langid = {english},
+  keywords = {Peer reviewed}
 }
 
 @misc{yapiINF5163MethodologieRecherche2026,
@@ -387,7 +390,7 @@
   publisher = {Universit\'e du Qu\'ebec en Outaouais}
 }
 
-@misc{zhuDeepLeakageGradients2019,
+@inproceedings{zhuDeepLeakageGradients2019,
   title = {Deep {{Leakage}} from {{Gradients}}},
   author = {Zhu, Ligeng and Liu, Zhijian and Han, Song},
   year = 2019,
@@ -418,7 +421,7 @@
 
 @misc{zotero-item-1481,
   title = {Loi Modernisant Des Dispositions L\'egislatives En Mati\`ere de Protection Des Renseignements Personnels ({{Loi}} 25)},
-  author = {{Gouvernement du Qu{\'e}bec}},
+  author = {{Gouvernement du Qu\'ebec}},
   year = 2021,
   month = sep,
   number = {L.Q. 2021, c. 25}
@@ -442,10 +445,16 @@
   pages = {35--36}
 }
 
-@techreport{zotero-item-1508,
-  title = {Le Diab\`ete Au {{Canada}} : Perspective de Sant\'e Publique Sur Les Faits et Chiffres -- {{Chapitre}} 6 : {{Premi\`eres Nations}}, {{Inuits}} et {{M\'etis}}},
+@misc{zotero-item-1508,
+  type = {Research;Statistics},
+  title = {Chapter 6: {{Diabetes}} in {{Canada}}: {{Facts}} and Figures from a Public Health Perspective -- {{First Nations}}, {{Inuit}}, and {{M\'etis}}},
+  shorttitle = {Chapter 6},
+  author = {of Canada, Public Health Agency},
   year = 2011,
-  address = {Ottawa},
-  institution = {Agence de la sant\'e publique du Canada},
-  url = {https://www.canada.ca/en/public-health/services/publications/diseases-conditions/diabetes-canada-facts-figures-a-public-health-perspective/chapter-6.html}
+  month = dec,
+  url = {https://www.canada.ca/en/public-health/services/publications/diseases-conditions/diabetes-canada-facts-figures-a-public-health-perspective/chapter-6.html},
+  urldate = {2026-12-05},
+  abstract = {Chapter 6: Diabetes in Canada: Facts and figures from a public health perspective -- First Nations, Inuit, and M\'etis populations},
+  langid = {english},
+  file = {C:\Users\dandr\Zotero\storage\GI84Y7IP\chapter-6.html}
 }

@@ -58,7 +58,7 @@ Notre analyse part d'une question de recherche :
 La mise en situation étant hypothétique, les objectifs du \cref{tab:objectifs-smart} sont ceux que notre équipe attribue au projet.
 Chacun répond à l'une des trois tensions : O1 et O2 à l'équité entre sites, O3 à la protection de la vie privée, O4 et O5 à la gouvernance et à la propriété.
 Ils suivent la grille SMART, popularisée par Doran~\cite{zotero-item-1507} et employée aujourd'hui dans sa forme usuelle (spécifique, mesurable, atteignable, réaliste, temporellement défini) : chacun a un indicateur, une cible chiffrée et une échéance, ce qui permet ensuite de juger si la promesse tient.
-La cible d'AUC de l'objectif O1 est cohérente avec les résultats obtenus en apprentissage fédéré sur des données canadiennes de diabète~\cite{tangFederatedDiabetesPrediction2024}.
+La cible d'AUC de l'objectif O1 est une hypothèse de travail : l'étude de Tang et ses collègues montre la faisabilité sur des données canadiennes, mais porte sur l'apparition du diabète et non sur ses complications (\cref{sec:revue-fl-sante})~\cite{tangFederatedDiabetesPrediction2024} ; la cible serait à confirmer lors d'une phase pilote.
 
 \begin{table}[!htb]
   \centering
@@ -79,7 +79,7 @@ La cible d'AUC de l'objectif O1 est cohérente avec les résultats obtenus en ap
       & 18~mois
       & Équité entre sites \\
     O3 -- Protéger la vie privée des patients et, pour les trois centres de Premières Nations, celle du site
-      & Confidentialité différentielle $\varepsilon \leq 8$, $\delta = 10^{-5}$, tenue par un comptable audité ; test d'inférence documenté avant chaque diffusion~\cite{abadiDeepLearningDifferential2016,mironovRenyiDifferentialPrivacy2017}
+      & Confidentialité différentielle $\varepsilon \leq 8$ (plafond ; cible en \cref{sec:parametres-dp}), $\delta = 10^{-5}$, tenue par un comptable audité ; test d'inférence documenté avant chaque diffusion~\cite{abadiDeepLearningDifferential2016,mironovRenyiDifferentialPrivacy2017}
       & Chaque version du modèle
       & Individu ou groupe \\
     O4 -- Encadrer la participation de chaque communauté avant tout entraînement
