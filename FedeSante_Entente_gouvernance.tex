@@ -1,0 +1,235 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=25mm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{canadien}
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={FédéSanté --- Entente de gouvernance des données},
+  pdflang={fr-CA},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{FédéSanté --- Entente de gouvernance des données}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Article 1 Parties et objet}\label{article-1-parties-et-objet}
+
+La présente entente est conclue entre le consortium FédéSanté,
+représenté par son établissement coordonnateur, et {[}nom de la Première
+Nation{]}, représentée par l'instance qu'elle désigne. Le centre de
+santé met en œuvre localement les décisions de cette instance.
+
+L'entente autorise le centre à participer à l'entraînement et à
+l'évaluation d'un modèle de prédiction des complications du diabète. Les
+dossiers de santé demeurent au centre. Les transmissions se limitent aux
+mises à jour traitées selon le mécanisme de confidentialité
+différentielle approuvé et aux indicateurs d'évaluation expressément
+autorisés. L'entente couvre également les versions globales entraînées
+avec la contribution du centre, les résultats propres à la communauté et
+les publications qui en découlent.
+
+Les parties signent avant tout recrutement ou accès aux dossiers pour le
+projet. Le protocole précise les modalités de consentement et de retrait
+individuels soumises au comité d'éthique de la recherche. Les parties
+documentent le régime applicable à chaque organisme, notamment les lois
+modifiées par la Loi 25 et, pour les organismes visés, la Loi sur les
+renseignements de santé et de services sociaux {[}1, 3, 4{]}.
+
+\section{Article 2 Application des principes
+PCAP®}\label{article-2-application-des-principes-pcap}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.1692}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.8308}}@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Principe & Engagement du consortium \\
+Propriété & Le consortium reconnaît le lien de propriété collective de
+la communauté sur les informations qui la concernent. L'autorisation
+d'utiliser les contributions du site est limitée au projet.
+L'exploitation du modèle global est soumise aux articles 3 à 6. \\
+Contrôle & L'instance désignée approuve par écrit toute nouvelle
+finalité, modification du mécanisme de confidentialité différentielle ou
+ouverture de l'accès à un tiers. Elle peut suspendre les transmissions
+du site pendant l'examen d'un risque. \\
+Accès & La communauté reçoit ses résultats locaux, la documentation des
+versions auxquelles le centre a contribué et l'historique de leurs
+accès. Elle peut demander une vérification ciblée du registre dans le
+respect des droits des autres sites. \\
+Possession & Le centre garde les dossiers et les journaux locaux. Le
+consortium conserve les versions globales sous accès restreint et tient
+le registre des rondes, des versions dérivées et des destinataires.
+Toute exception de conservation des mises à jour du site est approuvée,
+documentée et limitée dans le temps. \\
+\end{longtable}
+
+L'instance communautaire valide l'application de ces engagements selon
+ses propres règles et priorités {[}1, 2{]}.
+
+\section{Article 3 Décisions conjointes et
+suivi}\label{article-3-duxe9cisions-conjointes-et-suivi}
+
+Chaque partie désigne une personne responsable. Tous les trimestres,
+elles examinent les accès, les incidents, le budget de confidentialité
+différentielle et la performance locale lorsque les effectifs permettent
+de communiquer les résultats sans compromettre la confidentialité. La
+communauté participe à l'interprétation des écarts et aux décisions sur
+les corrections.
+
+Le consortium avise la communauté dans les 48 heures suivant la
+détection d'un incident pouvant toucher son site ou ses contributions.
+Il indique les versions concernées, les mesures immédiates et la date du
+prochain suivi. Les obligations légales de notification s'appliquent en
+parallèle.
+
+\section{Article 4 Retrait de la
+communauté}\label{article-4-retrait-de-la-communautuxe9}
+
+La communauté peut se retirer par avis écrit. Dès réception, le
+consortium désactive le site pour les prochaines rondes, suspend toute
+nouvelle diffusion ou licence des versions concernées et informe les
+tiers autorisés. Dans les 30 jours, il transmet un inventaire des
+versions, copies et accès ainsi qu'un plan de retrait. Il supprime les
+mises à jour du site encore conservées, sous réserve des obligations de
+conservation, et documente les exceptions.
+
+Si la communauté demande que sa contribution soit retirée du modèle
+global, le consortium privilégie un réentraînement à partir d'un état
+vérifié antérieur à la première contribution du site ou d'une nouvelle
+initialisation. Il vérifie que la version de remplacement ne réutilise
+aucun artefact dérivé des contributions retirées. Une méthode de
+désapprentissage peut être proposée si les parties conviennent de
+critères de validation. La version de remplacement est documentée et
+évaluée avant toute remise en circulation.
+
+Si le remplacement est irréalisable, le consortium retire les versions
+concernées de ses usages autorisés. Il les archive sous accès restreint
+lorsqu'une obligation le requiert. Les tiers contractuellement liés
+doivent cesser leur utilisation et confirmer la suppression des copies
+visées. Le bilan distingue les suppressions vérifiées des copies déjà
+diffusées dont le rappel ne peut être confirmé.
+
+\section{Article 5 Approbation des
+publications}\label{article-5-approbation-des-publications}
+
+Le consortium transmet à la communauté, au moins 30 jours ouvrables
+avant soumission ou diffusion, tout support qui la nomme, permet de la
+reconnaître ou présente ses résultats propres. Il fournit les résultats,
+leur interprétation et les mesures de protection des petits effectifs.
+La diffusion de ces éléments requiert son approbation écrite.
+
+La communauté peut demander de regrouper des catégories, de corriger une
+interprétation ou d'ajouter du contexte. En cas de désaccord, les
+parties conviennent d'une formulation ou retirent les éléments
+identifiants contestés, tout en préservant l'intégrité des résultats, y
+compris les constats défavorables. Un résumé en langage clair est remis
+à la communauté avant la diffusion publique des résultats qui la
+concernent {[}1{]}.
+
+\section{Article 6 Partage des
+bénéfices}\label{article-6-partage-des-buxe9nuxe9fices}
+
+Le consortium finance le temps que les représentants communautaires
+consacrent à la gouvernance et à la révision des résultats. Il fournit
+au centre une formation adaptée, un rapport de performance locale
+interprété avec l'équipe de santé et un accès aux résultats de recherche
+autorisés. Au démarrage, les parties fixent le budget, les responsables
+et l'échéancier.
+
+Toute licence commerciale d'une version entraînée avec la contribution
+du centre exige un avenant approuvé par la communauté avant la signature
+de la licence. Cet avenant fixe les bénéfices à partager, leur mode de
+calcul, le calendrier des versements et le droit de vérifier les revenus
+déclarés. Les parties conviennent des formes de bénéfices selon les
+priorités communautaires, comme un versement à un fonds communautaire ou
+un accès préférentiel à un outil issu du projet {[}1{]}.
+
+\section{Références}\label{ruxe9fuxe9rences}
+
+{[}1{]} Groupe en éthique de la recherche. EPTC 2 (2022), chapitre 9,
+notamment l'article 9.11.
+https://ethics.gc.ca/fra/tcps2-eptc2\_2022\_chapter9-chapitre9.html
+
+{[}2{]} Centre de gouvernance de l'information des Premières Nations.
+Fondamentaux des principes de PCAP®.
+https://fnigc.ca/fr/les-principes-de-pcap-des-premieres-nations/suivre-le-cours/
+
+{[}3{]} Commission d'accès à l'information du Québec. Principaux
+changements apportés par la Loi 25.
+https://www.cai.gouv.qc.ca/protection-renseignements-personnels/sujets-et-domaines-dinteret/principaux-changements-loi-25
+
+{[}4{]} Québec. Loi sur les renseignements de santé et de services
+sociaux, RLRQ, c. R-22.1.
+https://www.legisquebec.gouv.qc.ca/fr/document/lc/R-22.1
+
+\end{document}
