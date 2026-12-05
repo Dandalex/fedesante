@@ -3,21 +3,131 @@
 % Bloc : Intégrité, éthique et ÉDI
 % Présentateur·trice : Moïse Armand Massack | Durée cible : 2 min
 % (Total visé : 12 min ; respect du temps et participation = 10 pts.)
+% 2 diapos (remplacent les 3 diapos prévues) : promesse + consentement, ÉDI.
+% Requiert dans main.tex : \usepackage{tikz} et
+%   \usetikzlibrary{arrows.meta,positioning,calc}
 % ======================================================================
 \section{Intégrité, éthique et ÉDI}
 
-\begin{frame}{Ce que la promesse ne couvre pas}
-  % TODO : inférence d'appartenance et inversion de modèle à partir des mises à jour.
-  \arediger{Ce que la promesse ne couvre pas}
+% Couleurs des schémas (alignées sur le thème)
+\definecolor{fsnavy}{HTML}{0D264C}
+\definecolor{fsteal}{HTML}{03506F}
+\definecolor{fsgris}{HTML}{E5E5EB}
+\definecolor{fsrouge}{HTML}{E8202A}
+\definecolor{fsvert}{HTML}{2E7D32}
+% Puce compacte, même rendu que les puces du thème
+\providecommand{\fsitem}[1]{\par\vspace{2pt}\noindent\hangindent=1.4em\hangafter=1%
+  \makebox[1.4em][r]{\raisebox{0.15ex}{\tiny\usebeamertemplate{itemize item}}\hspace{0.45em}}#1\par}
+
+% ---------------------------------------------------------------- 1/2
+\begin{frame}{Ce que la promesse ne couvre pas, et ce qu'on y consent}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.47\textwidth}
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize, >={Stealth[length=2mm]},
+  boite/.style={draw=fsteal, line width=0.6pt, rounded corners=2pt, fill=white,
+                align=center, inner sep=3pt},
+  ok/.style={fill=fsvert!12, draw=fsvert, rounded corners=2pt, align=left,
+             font=\tiny, inner sep=2pt, text width=2.3cm},
+  non/.style={fill=fsrouge!8, draw=fsrouge, rounded corners=2pt, align=left,
+              font=\tiny, inner sep=2pt, text width=2.3cm}]
+  \node[boite, fill=fsgris, minimum width=2.2cm, minimum height=1.1cm] (site) at (0,0)
+     {\textbf{Établissement}\\ dossiers bruts\\ {\color{fsvert}\textbf{restent sur place}}};
+  \node[boite, minimum width=2.0cm, minimum height=1.1cm] (serv) at (4.3,0)
+     {\textbf{Serveur}\\ coordinateur};
+  \draw[->, line width=1.1pt, fsrouge] (site.east) -- node[above, font=\tiny, text=black, align=center]
+     {mises à jour} node[below, font=\tiny\bfseries, text=fsrouge, align=center] {information\\dérivée} (serv.west);
+  % risques
+  \node[draw=fsrouge, fill=fsrouge!6, rounded corners=2pt, font=\tiny, align=left,
+        text width=6.3cm, inner sep=3pt, anchor=south] (risk) at (2.15,0.85)
+     {\textbf{\color{fsrouge}Risques résiduels}\\
+      $\bullet$ inférence d'appartenance : « ce patient est diabétique, suivi ici »\\
+      $\bullet$ reconstruction de données à partir des gradients (petits lots)\\
+      $\bullet$ préjudice collectif : petites cohortes des Premières Nations};
+  \draw[fsrouge, densely dotted, line width=0.7pt] (2.15,0.08) -- (risk.south);
+  % modèle global et usages
+  \node[boite, fill=fsteal, text=white, minimum width=2.4cm, minimum height=0.6cm] (mod) at (2.15,-1.35)
+     {\textbf{Modèle global}};
+  \draw[->, line width=1pt, fsteal] (serv.south) |- (mod.east);
+  \node[ok, anchor=north east] (ok) at ($(mod.south)+(-0.1,-0.35)$)
+     {\textbf{\color{fsvert}Usage consenti}\\ prédire les complications du diabète};
+  \node[non, anchor=north west] (non) at ($(mod.south)+(0.1,-0.35)$)
+     {\textbf{\color{fsrouge}Usages exclus}\\ assurance, emploi, commercial non approuvé};
+  \draw[->, fsvert, line width=0.8pt] (mod.south) -- ++(0,-0.17) -| (ok.north);
+  \draw[->, fsrouge, line width=0.8pt] (mod.south) -- ++(0,-0.17) -| (non.north);
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{block}{Les mises à jour ne sont pas anonymes}
+\footnotesize
+\fsitem{Elles gardent une trace des données : à traiter comme des \textbf{renseignements de santé} (Loi 25, EPTC 2 ch.~5)}
+\fsitem{La confidentialité différentielle protège le patient, pas la communauté ; le budget $\varepsilon$ s'use à chaque ronde}
+\end{block}
+\vspace{-1mm}
+\begin{block}{Consentement hybride}
+\footnotesize
+\fsitem{\textbf{Large encadré} : entraînement, finalités fermées}
+\fsitem{\textbf{Dynamique} pour tout nouvel usage (comité, CER, EFVP)}
+\fsitem{\textbf{Accord collectif} de chaque communauté \cite{pcap,eptc2}}
+\end{block}
+\end{column}
+\end{columns}
+\vspace{1mm}
+\centering{\small\alert{Les dossiers restent sur place ; l'information qu'ils contiennent, elle, voyage.}}
 \end{frame}
 
-\begin{frame}{Consentement et usages secondaires}
-  % TODO : large, spécifique ou dynamique ? Protocole de gouvernance (EPTC 2, Loi 25).
-  \arediger{Consentement et usages secondaires}
-\end{frame}
-
+% ---------------------------------------------------------------- 2/2
 \begin{frame}{ÉDI : petits sites, sous-groupes, stigmatisation}
-  % TODO : agrégation pondérée par la taille, performance par sous-groupe, communautés plus touchées.
-  \arediger{ÉDI : petits sites, sous-groupes, stigmatisation}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.44\textwidth}
+\centering
+\begin{tikzpicture}[font=\tiny, x=1cm, y=1cm]
+  \node[font=\scriptsize\bfseries, anchor=west] at (-0.15,3.05) {Poids dans le modèle global};
+  % axes
+  \draw[black!50] (0,0) -- (0,2.75);
+  \draw[black!50] (0,0) -- (5.6,0);
+  % Barres : FedAvg pondéré vs une voix / poids plancher
+  % grand hôpital
+  \fill[fsteal]      (0.35,0) rectangle (0.95,2.4);
+  \fill[fsteal!35]   (1.0,0)  rectangle (1.6,0.9);
+  \node[align=center, anchor=north] at (0.975,-0.05) {Grand\\hôpital};
+  % site régional
+  \fill[fsteal]      (2.1,0) rectangle (2.7,0.75);
+  \fill[fsteal!35]   (2.75,0) rectangle (3.35,0.6);
+  \node[align=center, anchor=north] at (2.725,-0.05) {Site\\régional};
+  % centre PN
+  \fill[fsteal]      (3.85,0) rectangle (4.45,0.12);
+  \fill[fsteal!35]   (4.5,0)  rectangle (5.1,0.45);
+  \node[align=center, anchor=north] at (4.475,-0.05) {Centre des\\Premières Nations};
+  % poids plancher
+  \draw[fsrouge, dashed, line width=0.7pt] (0.1,0.45) -- (5.5,0.45);
+  \node[fsrouge, anchor=south east] at (5.55,0.47) {poids plancher};
+  % légende
+  \fill[fsteal] (0.2,-1.0) rectangle (0.45,-0.85);
+  \node[anchor=west] at (0.48,-0.925) {FedAvg pondéré par la taille};
+  \fill[fsteal!35] (0.2,-1.3) rectangle (0.45,-1.15);
+  \node[anchor=west] at (0.48,-1.225) {Agrégation équitable ou poids plancher};
+  \node[align=center, text width=5.4cm, font=\tiny\itshape, text=black!70] at (2.8,-1.7)
+    {Schéma illustratif : un hôpital 20 fois plus grand pèse 20 fois plus.};
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.53\textwidth}
+\begin{block}{Petits sites}
+\footnotesize Agrégation équitable (q-FFL) ou poids plancher ; \textbf{1 site = 1 voix} au comité, soutien technique et financier
+\end{block}
+\vspace{-1mm}
+\begin{block}{Sous-groupes}
+\footnotesize AUC et calibration publiées par site, sexe, âge, milieu rural et
+Première Nation (si autorisé) ; variables sensibles gardées sur place
+\end{block}
+\vspace{-1mm}
+\begin{block}{Stigmatisation}
+\footnotesize Relier les écarts aux déterminants sociaux ; aucun résultat par
+communauté sans l'approbation de ses instances \cite{pcap,eptc2}
+\end{block}
+\end{column}
+\end{columns}
+\vspace{1mm}
+\centering{\small\alert{Une bonne moyenne peut cacher de graves écarts : l'équité se mesure groupe par groupe.}}
 \end{frame}
-
